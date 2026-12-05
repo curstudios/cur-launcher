@@ -3,7 +3,7 @@
     {
       "id": "kintsugiland_rebirth",
       "name": "KintsugiLand Rebirth",
-      "description": "La segunda parte de Kintsugiland",
+      "description": "La segunda parte de Kintsugiland, con mas gente, mas recargada, y con mods extras!",
       "status": "new",
       "version": "1.0.0",
       "minecraft": "1.21.1",
@@ -17,14 +17,11 @@
       "memory": {
         "recommended": 4096
       },
+      "logo": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/images/kintsugiland_rebirth-logo-d8a06cee.png",
       "changelog": [
         {
-          "title": "Abre la Temporada 1",
-          "date": "2026-12-04",
-          "notes": [
-            "Nuevo mapa",
-            "Mods de rendimiento incluidos"
-          ]
+          "title": "Primer dia del servidor!",
+          "date": "2026-12-04"
         }
       ],
       "mods": [
