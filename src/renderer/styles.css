@@ -182,6 +182,12 @@ img.hero-layer { image-rendering: auto; }
 }
 .hero-body { position: relative; width: 100%; padding: 32px 32px 24px; }
 .hero h2 { margin: 8px 0 8px; font-size: 36px; line-height: 42px; }
+.hero h2.has-logo { margin: 12px 0 12px; line-height: 0; }
+.pack-logo {
+  display: block; max-width: min(440px, 70%); max-height: 112px; width: auto; height: auto;
+  object-fit: contain; object-position: left bottom;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+}
 .desc { margin: 0 0 8px; color: var(--text-2); font-size: 15px; line-height: 22px; max-width: 36rem; }
 .meta { margin: 0; color: var(--text-3); font-family: var(--mono); font-size: 12px; line-height: 16px; }
 .badges { display: flex; gap: 8px; min-height: 24px; }

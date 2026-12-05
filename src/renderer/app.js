@@ -191,6 +191,7 @@ function selectPack(id) {
 function renderPack() {
   const pack = state.selected;
   if (!pack) {
+    $('pack-name').classList.remove('has-logo');
     $('pack-name').textContent = 'No hay packs disponibles';
     $('pack-desc').textContent = 'Todavía no se publicó ningún pack.';
     $('btn-play').disabled = true;
@@ -204,7 +205,7 @@ function renderPack() {
   if (pack.status === 'new') badges.append(el('span', { class: 'tag new', text: 'Nuevo' }));
   if (pack.status === 'maintenance') badges.append(el('span', { class: 'tag maintenance', text: 'En mantenimiento' }));
 
-  $('pack-name').textContent = pack.name || pack.id;
+  renderPackName(pack);
   $('pack-desc').textContent = pack.description || '';
 
   const mods = pack.mods || [];
@@ -244,6 +245,21 @@ function renderPack() {
 
   if (changed) playEntrance();
   updatePlayButton();
+}
+
+/** Muestra el logo del pack en lugar del nombre; si la imagen no carga, vuelve al texto. */
+function renderPackName(pack) {
+  const title = $('pack-name');
+  const name = pack.name || pack.id;
+  title.classList.toggle('has-logo', isHttpUrl(pack.logo));
+  if (!isHttpUrl(pack.logo)) { title.textContent = name; return; }
+  const img = el('img', { class: 'pack-logo', src: pack.logo, alt: name });
+  img.addEventListener('error', () => {
+    if (!img.isConnected) return;
+    title.classList.remove('has-logo');
+    title.textContent = name;
+  });
+  title.replaceChildren(img);
 }
 
 /** Cruza el fondo de la cabecera al del server elegido. Devuelve true si cambió. */

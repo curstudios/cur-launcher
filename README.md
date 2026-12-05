@@ -68,6 +68,21 @@ El enlace que compartes en Discord es el instalador del último release:
 
 ## 3. Administrar packs
 
+### Panel de administración (lo más fácil)
+```powershell
+npm run admin
+```
+Abre una ventana para editar los packs sin tocar el JSON:
+
+- **Packs**: crea, duplica, elimina y reordena (el orden es el mismo que ven los jugadores).
+- **Datos**: nombre, descripción, estado (Nuevo / Mantenimiento), versión de Minecraft, loader, RAM recomendada y dirección del server. Las versiones de Minecraft, Fabric y Forge se sugieren solas.
+- **Imágenes**: elige un ícono, un logo (PNG transparente que reemplaza el nombre en grande) y un fondo desde tu PC. Se guardan en `packs/images/` y se publican junto con el pack.
+- **Mods**: búscalos en Modrinth y pulsa **Agregar**: elige la versión compatible y suma las dependencias obligatorias. **Actualizar todos** los pasa a su última versión (o a la nueva versión de Minecraft si la cambiaste). Los que no están en Modrinth se agregan **por URL**.
+- **Novedades**: las entradas que aparecen en el launcher bajo "Novedades".
+- **Guardar** (Ctrl+S) escribe `packs/packs.json`. **Publicar** hace commit y push de la carpeta `packs/` a `main`: los jugadores lo ven la próxima vez que abran el launcher.
+
+Necesita Git instalado y una sesión con permiso para subir a `curstudios/cur-launcher` (la primera vez, Git para Windows abre el navegador para iniciar sesión en GitHub). Si alguien publicó desde otra PC, el panel avisa y ofrece **Traer cambios**.
+
 ### Formato de un pack
 ```json
 {
@@ -81,6 +96,7 @@ El enlace que compartes en Discord es el instalador del último release:
   "server": { "address": "play.tuserver.com" },
   "memory": { "recommended": 4096 },
   "icon": "https://.../icono.png",
+  "logo": "https://.../logo.png",
   "background": "https://.../fondo.jpg",
   "changelog": [
     { "title": "Abre la Temporada 2", "date": "2026-12-04", "notes": ["Mapa nuevo", "Se agregó Create"] }
@@ -98,11 +114,12 @@ El enlace que compartes en Discord es el instalador del último release:
 | `server.address` | Se muestra con un botón **Copiar**. |
 | `memory.recommended` | RAM en MB que se usa si el jugador deja la RAM en "Automático". |
 | `icon`, `background` | Imágenes (URLs `https://`). |
+| `logo` | PNG con fondo transparente que reemplaza el nombre en grande sobre el fondo. Si no carga, se muestra el nombre. |
 | `files` | Archivos extra, como configs: `{ "path": "config/x.json", "url": "...", "sha1": "..." }`. Se instalan una sola vez. Con `"overwrite": true` se reemplazan siempre. |
 | `allowUserMods` | `true` permite que el jugador agregue sus propios mods (por defecto se borran). |
 
-### Agregar mods (desde Modrinth)
-Usa el nombre que aparece en la URL del mod (`modrinth.com/mod/`**`sodium`**). La herramienta busca la versión compatible con el Minecraft y el loader del pack, calcula el hash y agrega también las dependencias obligatorias:
+### Agregar mods desde la línea de comandos
+Si prefieres la terminal en vez del panel, usa el nombre que aparece en la URL del mod (`modrinth.com/mod/`**`sodium`**). La herramienta busca la versión compatible con el Minecraft y el loader del pack, calcula el hash y agrega también las dependencias obligatorias:
 ```powershell
 npm run packs -- add survival-t1 sodium lithium iris
 ```
@@ -124,9 +141,9 @@ npm run packs -- add-url survival-t1 https://github.com/curstudios/cur-launcher/
 Después **sube el `packs.json` actualizado a GitHub** (rama `main`). Así los jugadores lo reciben al abrir el launcher.
 
 ### Flujo típico: "ya está disponible el nuevo server"
-1. Agrega el pack nuevo a `packs.json` con `"status": "new"`.
-2. `npm run packs -- add <id> <mods...>`
-3. Sube `packs.json` a GitHub.
+1. `npm run admin` y pulsa **+** para crear el pack (sale con estado **Nuevo**).
+2. Completa los datos, busca y agrega los mods, elige ícono y fondo.
+3. Pulsa **Publicar**.
 4. En Discord: *"Abran el launcher, ya está el server nuevo"*.
 
 ---
@@ -162,7 +179,10 @@ Si un jugador tiene un error, el launcher le muestra un botón **Copiar error** 
 ```
 launcher.config.json   URL de packs, Discord, color
 packs/packs.json       Lista de packs (la copia que se sube a GitHub)
-tools/packs-tool.js    Herramienta para agregar/actualizar mods
+packs/images/          Íconos y fondos de los packs (los sube el panel)
+tools/admin/           Panel de administración (npm run admin)
+tools/packs-tool.js    Herramienta de línea de comandos para mods
+tools/modrinth.js      Búsqueda y resolución de mods (compartido)
 src/main/              Proceso principal: Java, loaders, mods, login, lanzamiento
 src/renderer/          Interfaz
 src/preload.js         Puente seguro entre interfaz y proceso principal

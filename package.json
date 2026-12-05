@@ -7,7 +7,8 @@
     "start": "electron .",
     "dist": "electron-builder --win",
     "release": "electron-builder --win --publish always",
-    "packs": "node tools/packs-tool.js"
+    "packs": "node tools/packs-tool.js",
+    "admin": "electron tools/admin/main.js"
   },
   "author": "CUR Studios",
   "license": "UNLICENSED",

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'none'" />
+  <title>CUR Studios Admin</title>
+  <link rel="stylesheet" href="../../src/renderer/styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  </svg>
+
+  <header class="titlebar">
+    <div class="brand"><span class="brand-mark">C</span><span>CUR Studios</span><span class="brand-sep">/</span><span>Admin</span></div>
+  </header>
+
+  <div id="app" class="layout hidden">
+    <aside class="sidebar">
+      <div class="side-head">
+        <span class="side-label">Packs</span>
+        <button id="btn-new" class="icon-btn" title="Nuevo pack" aria-label="Nuevo pack"><svg class="ic"><use href="#i-plus"/></svg></button>
+      </div>
+      <ul id="pack-list" class="pack-list"></ul>
+
+      <div class="publish-box">
+        <div id="sync-banner" class="sync-banner hidden">
+          <span id="sync-text"></span>
+          <button id="btn-pull" class="link-btn">Traer cambios</button>
+        </div>
+        <div class="publish-status">
+          <span id="publish-dot" class="publish-dot"></span>
+          <span id="publish-text">Todo publicado</span>
+        </div>
+        <button id="btn-publish" class="btn play wide">
+          <svg class="ic"><use href="#i-send"/></svg>Publicar
+        </button>
+      </div>
+    </aside>
+
+    <main class="editor">
+      <div class="no-packs">
+        <p>No hay packs todavía.</p>
+        <button id="btn-new-empty" class="btn light"><svg class="ic"><use href="#i-plus"/></svg>Crear el primero</button>
+      </div>
+      <div class="editor-bar">
+        <div class="editor-title">
+          <h1 id="ed-title">Pack</h1>
+          <span id="ed-sub" class="ed-sub"></span>
+        </div>
+        <span id="save-state" class="save-state"></span>
+        <button id="btn-duplicate" class="btn ghost small"><svg class="ic"><use href="#i-copy"/></svg>Duplicar</button>
+        <button id="btn-delete" class="btn ghost small danger-text"><svg class="ic"><use href="#i-trash"/></svg>Eliminar</button>
+        <button id="btn-save" class="btn light small" title="Ctrl+S">Guardar</button>
+      </div>
+
+      <div id="errors" class="errors hidden"></div>
+
+      <div id="form" class="form">
+        <!-- General -->
+        <section class="card">
+          <h2 class="card-title">General</h2>
+          <div class="grid-2">
+            <label class="fld">
+              <span class="fld-label">Nombre</span>
+              <input id="f-name" type="text" placeholder="Survival Temporada 2" />
+            </label>
+            <label class="fld">
+              <span class="fld-label">ID</span>
+              <input id="f-id" type="text" class="mono" placeholder="survival-t2" spellcheck="false" />
+              <span id="f-id-hint" class="fld-hint">Letras, números y guiones. Es el nombre de la carpeta del pack en cada PC.</span>
+            </label>
+          </div>
+          <label class="fld">
+            <span class="fld-label">Descripción</span>
+            <textarea id="f-description" rows="2" placeholder="Qué es este server y qué tiene de especial."></textarea>
+          </label>
+          <div class="grid-2">
+            <div class="fld">
+              <span class="fld-label">Estado</span>
+              <div id="f-status" class="segmented three" role="radiogroup" aria-label="Estado">
+                <button type="button" role="radio" data-value="">Normal</button>
+                <button type="button" role="radio" data-value="new">Nuevo</button>
+                <button type="button" role="radio" data-value="maintenance">Mantenimiento</button>
+              </div>
+              <span class="fld-hint">En mantenimiento, el botón Jugar queda desactivado.</span>
+            </div>
+            <label class="fld">
+              <span class="fld-label">Versión del pack</span>
+              <input id="f-version" type="text" class="mono" placeholder="1.0.0" spellcheck="false" />
+              <span class="fld-hint">Solo informativa: se muestra junto a los datos del pack.</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Juego -->
+        <section class="card">
+          <h2 class="card-title">Juego y server</h2>
+          <div class="grid-2">
+            <label class="fld">
+              <span class="fld-label">Versión de Minecraft</span>
+              <input id="f-minecraft" type="text" class="mono" list="mc-versions" placeholder="1.20.1" spellcheck="false" />
+              <datalist id="mc-versions"></datalist>
+            </label>
+            <div class="fld">
+              <span class="fld-label">Mod loader</span>
+              <div id="f-loader" class="segmented three" role="radiogroup" aria-label="Mod loader">
+                <button type="button" role="radio" data-value="vanilla">Vanilla</button>
+                <button type="button" role="radio" data-value="fabric">Fabric</button>
+                <button type="button" role="radio" data-value="forge">Forge</button>
+              </div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <label id="loader-version-wrap" class="fld">
+              <span class="fld-label with-action">
+                <span id="loader-version-label">Versión del loader</span>
+                <button id="btn-loader-rec" type="button" class="link-btn hidden"></button>
+              </span>
+              <input id="f-loader-version" type="text" class="mono" list="loader-versions" spellcheck="false" />
+              <datalist id="loader-versions"></datalist>
+              <span id="loader-version-hint" class="fld-hint"></span>
+            </label>
+            <label class="fld">
+              <span class="fld-label">Memoria recomendada</span>
+              <select id="f-memory">
+                <option value="">Sin recomendar</option>
+                <option value="2048">2 GB</option>
+                <option value="3072">3 GB</option>
+                <option value="4096">4 GB</option>
+                <option value="6144">6 GB</option>
+                <option value="8192">8 GB</option>
+                <option value="10240">10 GB</option>
+                <option value="12288">12 GB</option>
+              </select>
+              <span class="fld-hint">El launcher la usa si el jugador no eligió otra.</span>
+            </label>
+          </div>
+          <label class="fld">
+            <span class="fld-label">Dirección del server</span>
+            <input id="f-address" type="text" class="mono" placeholder="play.tuserver.com" spellcheck="false" />
+            <span class="fld-hint">Se muestra con un botón Copiar. Déjala vacía si el pack no tiene server.</span>
+          </label>
+        </section>
+
+        <!-- Imágenes -->
+        <section class="card">
+          <h2 class="card-title">Imágenes</h2>
+          <div class="images">
+            <div class="img-slot">
+              <span class="fld-label">Ícono</span>
+              <div class="img-row">
+                <div id="icon-preview" class="icon-preview"></div>
+                <div class="img-actions">
+                  <button id="btn-icon" type="button" class="btn ghost small"><svg class="ic"><use href="#i-upload"/></svg>Elegir</button>
+                  <button id="btn-icon-clear" type="button" class="link-btn">Usar el dibujado</button>
+                  <span class="fld-hint">Cuadrado, 128×128 o más.</span>
+                </div>
+              </div>
+            </div>
+            <div class="img-slot">
+              <span class="fld-label">Logo</span>
+              <div class="img-row">
+                <div id="logo-preview" class="logo-preview"></div>
+                <div class="img-actions">
+                  <button id="btn-logo" type="button" class="btn ghost small"><svg class="ic"><use href="#i-upload"/></svg>Elegir</button>
+                  <button id="btn-logo-clear" type="button" class="link-btn">Usar el nombre</button>
+                  <span class="fld-hint">PNG con fondo transparente. Reemplaza el nombre en grande.</span>
+                </div>
+              </div>
+            </div>
+            <div class="img-slot wide">
+              <span class="fld-label">Fondo</span>
+              <div class="img-row">
+                <div id="bg-preview" class="bg-preview"></div>
+                <div class="img-actions">
+                  <button id="btn-bg" type="button" class="btn ghost small"><svg class="ic"><use href="#i-upload"/></svg>Elegir</button>
+                  <button id="btn-bg-clear" type="button" class="link-btn">Usar el dibujado</button>
+                  <span class="fld-hint">Horizontal, 1600×900 o más. Máximo 3 MB.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="fld-hint">Sin imagen, el launcher dibuja un paisaje de bloques propio para cada pack.</p>
+        </section>
+
+        <!-- Mods -->
+        <section id="mods-card" class="card">
+          <div class="card-head">
+            <h2 class="card-title">Mods <span id="mod-count" class="count"></span></h2>
+            <div class="card-actions">
+              <button id="btn-mod-url" type="button" class="btn ghost small"><svg class="ic"><use href="#i-link"/></svg>Por URL</button>
+              <button id="btn-mods-update" type="button" class="btn ghost small"><svg class="ic"><use href="#i-refresh"/></svg>Actualizar todos</button>
+            </div>
+          </div>
+          <p id="vanilla-note" class="empty hidden">Los packs Vanilla no llevan mods. Elige Fabric o Forge para agregarlos.</p>
+          <div id="mods-body">
+            <div id="compat-warn" class="warn-box hidden"></div>
+            <div class="search">
+              <svg class="ic"><use href="#i-search"/></svg>
+              <input id="mod-search" type="text" placeholder="Busca en Modrinth: sodium, jei, create…" spellcheck="false" />
+            </div>
+            <div id="search-results" class="results hidden"></div>
+            <ul id="mod-list" class="mod-edit-list"></ul>
+            <label class="check">
+              <input id="f-allow-user-mods" type="checkbox" />
+              Permitir que los jugadores agreguen sus propios mods
+            </label>
+            <p class="fld-hint flush">Si está desactivado, el launcher borra de la carpeta mods todo lo que no sea del pack.</p>
+          </div>
+        </section>
+
+        <!-- Novedades -->
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">Novedades</h2>
+            <button id="btn-changelog-add" type="button" class="btn ghost small"><svg class="ic"><use href="#i-plus"/></svg>Agregar</button>
+          </div>
+          <div id="changelog-list" class="changelog-edit"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Publicar -->
+  <div id="publish-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="publish-title">
+    <div class="modal-card publish-card">
+      <h3 id="publish-title">Publicar cambios</h3>
+      <p class="modal-text">Se suben a GitHub y los jugadores los ven la próxima vez que abran el launcher (puede tardar unos minutos).</p>
+      <div class="fld-label">Archivos</div>
+      <ul id="publish-files" class="file-list"></ul>
+      <label class="fld">
+        <span class="fld-label">Descripción del cambio</span>
+        <input id="publish-message" type="text" />
+      </label>
+      <p id="publish-error" class="error-text"></p>
+      <div class="modal-actions">
+        <button class="btn ghost" data-close="publish-modal">Cancelar</button>
+        <button id="btn-publish-confirm" class="btn play">Publicar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mod por URL -->
+  <div id="url-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="url-title">
+    <div class="modal-card">
+      <h3 id="url-title">Agregar mod por URL</h3>
+      <p class="modal-text">Para mods que no están en Modrinth. Tiene que ser un enlace directo al .jar; se descarga una vez para calcular su hash.</p>
+      <label class="fld">
+        <span class="fld-label">URL del .jar</span>
+        <input id="url-input" type="text" class="mono" placeholder="https://…/mod.jar" spellcheck="false" />
+      </label>
+      <label class="fld">
+        <span class="fld-label">Nombre (opcional)</span>
+        <input id="url-name" type="text" />
+      </label>
+      <p id="url-error" class="error-text"></p>
+      <div class="modal-actions">
+        <button class="btn ghost" data-close="url-modal">Cancelar</button>
+        <button id="btn-url-confirm" class="btn light">Agregar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmación genérica -->
+  <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card">
+      <h3 id="confirm-title"></h3>
+      <div id="confirm-body" class="modal-text"></div>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="btn ghost">Cancelar</button>
+        <button id="confirm-ok" class="btn light"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="loading" class="loading">
+    <div class="loading-inner">
+      <div class="spinner"></div>
+      <p id="loading-error" class="error-text"></p>
+    </div>
+  </div>
+
+  <script src="../../src/renderer/scene.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
