@@ -65,6 +65,8 @@ $env:GH_TOKEN = "tu_token"; npm run release
 ```
 3. La versión queda publicada en GitHub → Releases. Los launchers instalados se actualizan solos.
 
+`npm run release` (`tools/release.js`) exige que tu commit ya esté en GitHub, crea el Release y después sube el instalador y `latest.yml`. Si algo falla a mitad, vuelve a ejecutarlo: completa lo que falte.
+
 El enlace que compartes en Discord es el instalador del último release:
 `https://github.com/curstudios/cur-launcher/releases/latest`
 

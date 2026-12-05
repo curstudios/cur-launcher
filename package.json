@@ -6,7 +6,7 @@
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win",
-    "release": "electron-builder --win --publish always",
+    "release": "node tools/release.js",
     "packs": "node tools/packs-tool.js",
     "admin": "electron tools/admin/main.js"
   },

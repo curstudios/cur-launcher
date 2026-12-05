@@ -14,7 +14,7 @@ Launcher de Minecraft (Electron) para la comunidad de Discord de CUR Studios. El
 - `npm install`, y si falta el binario de Electron: `node node_modules/electron/install.js`
 - `npm start`: abre el launcher en modo desarrollo
 - `npm run dist`: genera `dist/CUR-Studios-Launcher-Setup-<versión>.exe`
-- `$env:GH_TOKEN = "..."; npm run release`: publica un borrador de Release en GitHub
+- `$env:GH_TOKEN = "..."; npm run release`: `tools/release.js` crea el Release (publicado, no borrador) y luego corre electron-builder. Así se evita la carrera de electron-builder, que sube .exe y .blockmap en paralelo y ambos intentan crear el Release ("Published releases must have a valid tag"). Re-ejecutarlo completa un Release a medias.
 - `npm run admin`: panel de administración de packs (Electron aparte en `tools/admin/`, no va en el instalador)
 - `npm run packs -- add <packId> <slugs de Modrinth...>` / `add-url` / `update` / `remove` / `list`: edita `packs/packs.json`
 
