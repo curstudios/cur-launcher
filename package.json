@@ -1,6 +1,6 @@
 {
   "name": "cur-studios-launcher",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Launcher de Minecraft de la comunidad CUR Studios",
   "main": "src/main/main.js",
   "scripts": {
@@ -19,7 +19,8 @@
   },
   "devDependencies": {
     "electron": "^45.6.1",
-    "electron-builder": "^26.18.0"
+    "electron-builder": "^26.18.0",
+    "skinview3d": "^3.4.2"
   },
   "productName": "CUR Studios Launcher",
   "build": {

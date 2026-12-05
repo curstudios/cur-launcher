@@ -179,10 +179,13 @@ El login premium usa la librería `msmc` con su configuración por defecto. Si m
 
 ### Skins
 Con cuenta de Microsoft, el botón **Skin** de la barra lateral permite:
-- Elegir o arrastrar un `.png` de 64×64, verlo de frente y de espalda, y guardarlo en la cuenta (modelo clásico o slim).
+- Ver la skin en 3D (arrastra para girarla, rueda del ratón para acercar), con su capa.
+- Elegir o arrastrar un `.png` de 64×64 y probarlo en el modelo (clásico o slim) antes de guardarlo.
+- Cambiar la capa entre las que tiene la cuenta: se ve al instante en el modelo y se guarda con **Guardar en mi cuenta**, junto con la skin.
 - Volver a la skin por defecto de Minecraft.
 - Guardar skins en una galería local para cambiar entre ellas con un clic.
-- Elegir la capa, si la cuenta tiene alguna.
+
+Al abrirlo, la skin y las capas se descargan de Mojang (lo indica la vista previa); la siguiente vez en la misma sesión aparecen al instante.
 
 El cambio se hace en la cuenta de Mojang, así que se ve en cualquier server premium. Las cuentas sin premium no tienen skin en Mojang: para ellas conviene instalar **SkinsRestorer** en el server (`/skin <nombre>`).
 

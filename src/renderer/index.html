@@ -152,8 +152,13 @@
       <div id="skin-premium" class="skin-layout">
         <div id="skin-stage" class="skin-stage">
           <div id="skin-stage-art" class="skin-stage-art"></div>
-          <canvas id="skin-preview" class="skin-preview" width="40" height="34"></canvas>
-          <div class="stage-labels"><span>Frente</span><span>Espalda</span></div>
+          <canvas id="skin-3d" class="skin-3d" aria-label="Vista previa 3D de tu skin"></canvas>
+          <div class="stage-hint">Arrastra para girar</div>
+          <div id="skin-loading" class="skin-loading hidden">
+            <div class="spinner"></div>
+            <p id="skin-loading-text">Descargando tu skin desde Mojang…</p>
+            <button id="skin-retry" class="btn ghost small hidden" type="button">Reintentar</button>
+          </div>
           <div id="skin-drop-hint" class="drop-hint">Suelta el .png para probarlo</div>
         </div>
 
@@ -174,9 +179,9 @@
           </div>
           <div id="skin-library" class="skin-grid"></div>
 
-          <div id="cape-wrap" class="hidden">
+          <div id="cape-wrap">
             <div class="field-label">Capa</div>
-            <div id="cape-list" class="cape-list"></div>
+            <div id="cape-list" class="cape-list"><p class="empty hint">Cargando capas…</p></div>
           </div>
         </div>
       </div>
@@ -212,6 +217,7 @@
 
   <script src="scene.js"></script>
   <script src="app.js"></script>
+  <script src="vendor/skinview3d.bundle.js"></script>
   <script src="skin.js"></script>
 </body>
 </html>

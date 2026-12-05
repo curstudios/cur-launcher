@@ -300,13 +300,23 @@ img.hero-layer { image-rendering: auto; }
 .skin-stage.drag { border-color: var(--accent); }
 .skin-stage-art { position: absolute; inset: 0; }
 .skin-stage-art canvas { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; image-rendering: pixelated; opacity: 0.35; }
-.skin-preview { position: relative; width: 240px; height: 204px; image-rendering: pixelated; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45)); }
-.skin-preview.changed { animation: rise var(--enter) var(--ease) both; }
-.stage-labels {
-  position: absolute; left: 0; right: 0; bottom: 12px;
-  display: flex; justify-content: center; gap: 96px;
+.skin-3d { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; outline: none; }
+.skin-3d:active { cursor: grabbing; }
+.skin-3d.changed { animation: fade var(--enter) var(--ease) both; }
+.stage-hint {
+  position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; pointer-events: none;
   font-size: 12px; color: var(--text-3);
 }
+.skin-loading {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: 24px; text-align: center;
+  background: rgba(15, 15, 16, 0.72); color: var(--text-2); font-size: 13px;
+  animation: fade var(--menu) var(--ease) both;
+}
+.skin-loading p { margin: 0; max-width: 240px; }
+.skin-loading.error .spinner { display: none; }
+.skin-loading.error p { color: var(--text); }
 .drop-hint {
   position: absolute; inset: 0; display: grid; place-items: center;
   background: rgba(15, 15, 16, 0.8); color: var(--text); font-weight: 500;
@@ -366,6 +376,8 @@ img.hero-layer { image-rendering: auto; }
 .cape:hover { color: var(--text); border-color: var(--line-strong); }
 .cape.active { color: var(--text); border-color: var(--accent); }
 .cape canvas { width: 15px; height: 24px; image-rendering: pixelated; }
+.cape.pending { border-style: dashed; }
+.cape-list .empty { margin: 0; }
 .cape.none { padding-left: 10px; }
 
 .skin-offline p { margin: 0 0 12px; color: var(--text-2); max-width: 36rem; }
