@@ -17,6 +17,7 @@
       "memory": {
         "recommended": 4096
       },
+      "icon": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/images/kintsugiland_rebirth-icon-ce091c0a.jpg",
       "logo": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/images/kintsugiland_rebirth-logo-d8a06cee.png",
       "changelog": [
         {
@@ -66,46 +67,6 @@
           "sha1": "bcdbf37d9494e405cba210d7a80ed58e756297b5"
         }
       ]
-    },
-    {
-      "id": "tecnico-forge",
-      "name": "Técnico (Forge)",
-      "description": "Pack de ejemplo con Forge.",
-      "version": "1.0.0",
-      "minecraft": "1.20.1",
-      "loader": {
-        "type": "forge",
-        "version": "47.3.0"
-      },
-      "server": {
-        "address": "tecnico.tuserver.com"
-      },
-      "memory": {
-        "recommended": 6144
-      },
-      "mods": [
-        {
-          "name": "Just Enough Items (JEI)",
-          "modrinth": "jei",
-          "version": "15.56.0.205",
-          "file": "jei-1.20.1-forge-15.56.0.205.jar",
-          "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/9jqubC9n/jei-1.20.1-forge-15.56.0.205.jar",
-          "sha1": "7f64b7f8fde7f001ef054dabe3618a8780ba2650"
-        }
-      ]
-    },
-    {
-      "id": "vanilla",
-      "name": "Vanilla",
-      "description": "Minecraft sin mods.",
-      "minecraft": "1.21.4",
-      "loader": {
-        "type": "vanilla"
-      },
-      "server": {
-        "address": "vanilla.tuserver.com"
-      },
-      "mods": []
     }
   ]
 }
