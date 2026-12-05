@@ -1,0 +1,7 @@
+{
+  "name": "CUR Studios Launcher",
+  "packsUrl": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/packs.json",
+  "localPacksFile": "packs/packs.json",
+  "discordUrl": "https://discord.gg/TU_INVITACION",
+  "accentColor": "#3ddc84"
+}

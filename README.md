@@ -1,0 +1,170 @@
+# CUR Studios Launcher
+
+Launcher de Minecraft para la comunidad. Los jugadores lo instalan una vez, eligen el server y pulsan **Jugar**. El launcher se encarga del resto:
+
+- Descarga **Java** (la versión correcta para cada versión de Minecraft).
+- Instala **Minecraft** y el mod loader (**Fabric**, **Forge** o **Vanilla**).
+- Deja la carpeta de mods **exactamente igual** a la del pack: descarga lo que falta, actualiza lo que cambió y borra lo que sobra (así nadie entra con mods incompatibles).
+- Cada pack tiene su propia carpeta (mundos, configs y opciones separados).
+- Login con **Microsoft** (premium) o **sin premium** (solo nombre).
+- Se **actualiza solo** cuando publicas una versión nueva.
+
+La lista de packs vive en un archivo `packs.json` en GitHub. **Cuando agregas o cambias un pack, todos lo ven la próxima vez que abran el launcher, sin reinstalar nada.**
+
+---
+
+## 1. Configuración inicial (una sola vez)
+
+### a) Lista de packs
+La lista de packs vive en este mismo repo, en [`packs/packs.json`](packs/packs.json). El launcher la lee desde:
+`https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/packs.json`
+
+Cada vez que subes un cambio de ese archivo a la rama `main`, los jugadores lo ven la próxima vez que abren el launcher. El repo tiene que ser **público** para que esto funcione.
+
+### b) `launcher.config.json`
+```json
+{
+  "name": "CUR Studios Launcher",
+  "packsUrl": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/packs.json",
+  "localPacksFile": "packs/packs.json",
+  "discordUrl": "https://discord.gg/TU_INVITACION",
+  "accentColor": "#3ddc84"
+}
+```
+`accentColor` es el color principal de la interfaz. El ícono está en `build/icon.png` (512×512): reemplázalo por el logo de la comunidad.
+
+### c) Actualizaciones automáticas
+En `package.json`, `build.publish` ya apunta a `curstudios/cur-launcher`. Los instaladores se publican en los Releases de este repo.
+
+---
+
+## 2. Probar y compilar
+
+```powershell
+npm install
+```
+```powershell
+npm start
+```
+Para generar el instalador `.exe` (queda en `dist/`):
+```powershell
+npm run dist
+```
+
+### Publicar una versión (con auto-update)
+1. Sube el número en `package.json` → `"version": "1.0.1"`.
+2. Crea un token de GitHub (Settings → Developer settings → Personal access tokens) con permiso `repo` y ejecuta:
+```powershell
+$env:GH_TOKEN = "tu_token"; npm run release
+```
+3. En GitHub → Releases, publica el borrador que se creó. Los launchers instalados se actualizan solos.
+
+El enlace que compartes en Discord es el instalador del último release:
+`https://github.com/curstudios/cur-launcher/releases/latest`
+
+> Windows SmartScreen puede mostrar "Windows protegió su PC" porque el instalador no está firmado. Los jugadores pulsan **Más información → Ejecutar de todas formas**. Para quitarlo hace falta un certificado de firma de código (pago).
+
+---
+
+## 3. Administrar packs
+
+### Formato de un pack
+```json
+{
+  "id": "survival-t2",
+  "name": "Survival Temporada 2",
+  "description": "Texto corto que se ve arriba.",
+  "status": "new",
+  "version": "1.0.0",
+  "minecraft": "1.20.1",
+  "loader": { "type": "fabric" },
+  "server": { "address": "play.tuserver.com" },
+  "memory": { "recommended": 4096 },
+  "icon": "https://.../icono.png",
+  "background": "https://.../fondo.jpg",
+  "changelog": [
+    { "title": "Abre la Temporada 2", "date": "2026-12-04", "notes": ["Mapa nuevo", "Se agregó Create"] }
+  ],
+  "mods": [],
+  "files": []
+}
+```
+
+| Campo | Qué hace |
+|---|---|
+| `id` | Identificador único, sin espacios. **No lo cambies** una vez publicado (es el nombre de la carpeta del pack). |
+| `status` | `"new"` muestra el cartel **NUEVO**; `"maintenance"` bloquea el botón JUGAR; sin valor = normal. |
+| `loader` | `{ "type": "vanilla" }`, `{ "type": "fabric" }` (usa el último estable, o fíjalo con `"version"`) o `{ "type": "forge", "version": "47.3.0" }` (obligatorio). |
+| `server.address` | Se muestra con un botón **Copiar**. |
+| `memory.recommended` | RAM en MB que se usa si el jugador deja la RAM en "Automático". |
+| `icon`, `background` | Imágenes (URLs `https://`). |
+| `files` | Archivos extra, como configs: `{ "path": "config/x.json", "url": "...", "sha1": "..." }`. Se instalan una sola vez. Con `"overwrite": true` se reemplazan siempre. |
+| `allowUserMods` | `true` permite que el jugador agregue sus propios mods (por defecto se borran). |
+
+### Agregar mods (desde Modrinth)
+Usa el nombre que aparece en la URL del mod (`modrinth.com/mod/`**`sodium`**). La herramienta busca la versión compatible con el Minecraft y el loader del pack, calcula el hash y agrega también las dependencias obligatorias:
+```powershell
+npm run packs -- add survival-t1 sodium lithium iris
+```
+Otros comandos:
+```powershell
+npm run packs -- list
+```
+```powershell
+npm run packs -- update survival-t1
+```
+```powershell
+npm run packs -- remove survival-t1 iris
+```
+Para un mod que no está en Modrinth (por ejemplo uno de CurseForge o propio), sube el `.jar` a un Release de este repo y agrégalo por URL:
+```powershell
+npm run packs -- add-url survival-t1 https://github.com/curstudios/cur-launcher/releases/download/mods/mimod-1.0.jar "Mi Mod"
+```
+
+Después **sube el `packs.json` actualizado a GitHub** (rama `main`). Así los jugadores lo reciben al abrir el launcher.
+
+### Flujo típico: "ya está disponible el nuevo server"
+1. Agrega el pack nuevo a `packs.json` con `"status": "new"`.
+2. `npm run packs -- add <id> <mods...>`
+3. Sube `packs.json` a GitHub.
+4. En Discord: *"Abran el launcher, ya está el server nuevo"*.
+
+---
+
+## 4. Login con Microsoft
+
+El login premium usa la librería `msmc` con su configuración por defecto. Si más adelante quieres usar tu propia app de Azure, regístrala en Azure Portal y pide acceso a la API de Minecraft con el formulario de Mojang. Mientras tanto, el modo **sin premium** solo funciona en servers con `online-mode=false`.
+
+### Skins
+Con cuenta de Microsoft, el botón **Skin** de la barra lateral permite:
+- Elegir o arrastrar un `.png` de 64×64, verlo de frente y de espalda, y guardarlo en la cuenta (modelo clásico o slim).
+- Volver a la skin por defecto de Minecraft.
+- Guardar skins en una galería local para cambiar entre ellas con un clic.
+- Elegir la capa, si la cuenta tiene alguna.
+
+El cambio se hace en la cuenta de Mojang, así que se ve en cualquier server premium. Las cuentas sin premium no tienen skin en Mojang: para ellas conviene instalar **SkinsRestorer** en el server (`/skin <nombre>`).
+
+---
+
+## 5. Dónde guarda las cosas
+
+`%APPDATA%\CUR Studios Launcher\`
+- `minecraft\`: versiones, librerías y recursos compartidos.
+- `instances\<id-del-pack>\`: mundos, mods, configs y `launcher-log.txt` de cada pack.
+- `runtime\`: Java descargado.
+- `skins\`: la galería de skins guardadas.
+
+Si un jugador tiene un error, el launcher le muestra un botón **Copiar error** para pegarlo en el Discord. El log completo está en `instances\<pack>\launcher-log.txt`.
+
+---
+
+## Estructura del proyecto
+```
+launcher.config.json   URL de packs, Discord, color
+packs/packs.json       Lista de packs (la copia que se sube a GitHub)
+tools/packs-tool.js    Herramienta para agregar/actualizar mods
+src/main/              Proceso principal: Java, loaders, mods, login, lanzamiento
+src/renderer/          Interfaz
+src/preload.js         Puente seguro entre interfaz y proceso principal
+build/icon.png         Ícono
+```

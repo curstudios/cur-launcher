@@ -1,0 +1,105 @@
+{
+  "packs": [
+    {
+      "id": "survival-t1",
+      "name": "Survival Temporada 1",
+      "description": "El server survival de la comunidad, con mods de rendimiento y calidad de vida.",
+      "status": "new",
+      "version": "1.0.0",
+      "minecraft": "1.20.1",
+      "loader": {
+        "type": "fabric"
+      },
+      "server": {
+        "address": "play.tuserver.com"
+      },
+      "memory": {
+        "recommended": 4096
+      },
+      "changelog": [
+        {
+          "title": "Abre la Temporada 1",
+          "date": "2026-12-04",
+          "notes": [
+            "Nuevo mapa",
+            "Mods de rendimiento incluidos"
+          ]
+        }
+      ],
+      "mods": [
+        {
+          "name": "Fabric API",
+          "modrinth": "fabric-api",
+          "version": "0.92.13+1.20.1",
+          "file": "fabric-api-0.92.13+1.20.1.jar",
+          "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/yrEIcolH/fabric-api-0.92.13%2B1.20.1.jar",
+          "sha1": "075a98bb7ad393f2965f10a129302074e1d61074"
+        },
+        {
+          "name": "Lithium",
+          "modrinth": "lithium",
+          "version": "mc1.20.1-0.11.4-fabric",
+          "file": "lithium-fabric-mc1.20.1-0.11.4.jar",
+          "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/iEcXOkz4/lithium-fabric-mc1.20.1-0.11.4.jar",
+          "sha1": "048227ed60a3005cf9fa55880dfe0cf20b0ba680"
+        },
+        {
+          "name": "Mod Menu",
+          "modrinth": "modmenu",
+          "version": "7.2.2",
+          "file": "modmenu-7.2.2.jar",
+          "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/lEkperf6/modmenu-7.2.2.jar",
+          "sha1": "099c68feeb74887cbbbd8ce9a27c6123804a2c5a"
+        },
+        {
+          "name": "Sodium",
+          "modrinth": "sodium",
+          "version": "mc1.20.1-0.5.13-fabric",
+          "file": "sodium-fabric-0.5.13+mc1.20.1.jar",
+          "url": "https://cdn.modrinth.com/data/AANobbMI/versions/OihdIimA/sodium-fabric-0.5.13%2Bmc1.20.1.jar",
+          "sha1": "bcdbf37d9494e405cba210d7a80ed58e756297b5"
+        }
+      ]
+    },
+    {
+      "id": "tecnico-forge",
+      "name": "Técnico (Forge)",
+      "description": "Pack de ejemplo con Forge.",
+      "version": "1.0.0",
+      "minecraft": "1.20.1",
+      "loader": {
+        "type": "forge",
+        "version": "47.3.0"
+      },
+      "server": {
+        "address": "tecnico.tuserver.com"
+      },
+      "memory": {
+        "recommended": 6144
+      },
+      "mods": [
+        {
+          "name": "Just Enough Items (JEI)",
+          "modrinth": "jei",
+          "version": "15.56.0.205",
+          "file": "jei-1.20.1-forge-15.56.0.205.jar",
+          "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/9jqubC9n/jei-1.20.1-forge-15.56.0.205.jar",
+          "sha1": "7f64b7f8fde7f001ef054dabe3618a8780ba2650"
+        }
+      ]
+    },
+    {
+      "id": "vanilla",
+      "name": "Vanilla",
+      "description": "Minecraft sin mods.",
+      "minecraft": "1.21.4",
+      "loader": {
+        "type": "vanilla"
+      },
+      "server": {
+        "address": "vanilla.tuserver.com"
+      },
+      "mods": []
+    }
+  ]
+}

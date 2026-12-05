@@ -1,0 +1,52 @@
+{
+  "name": "cur-studios-launcher",
+  "version": "1.0.0",
+  "description": "Launcher de Minecraft de la comunidad CUR Studios",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "release": "electron-builder --win --publish always",
+    "packs": "node tools/packs-tool.js"
+  },
+  "author": "CUR Studios",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "minecraft-launcher-core": "^3.18.2",
+    "msmc": "^5.0.5"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "productName": "CUR Studios Launcher",
+  "build": {
+    "appId": "com.curstudios.launcher",
+    "productName": "CUR Studios Launcher",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "packs/**/*",
+      "launcher.config.json",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "artifactName": "CUR-Studios-Launcher-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "curstudios",
+      "repo": "cur-launcher"
+    }
+  }
+}
