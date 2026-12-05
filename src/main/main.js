@@ -78,18 +78,43 @@ async function writeSettings(patch) {
 }
 
 // ---------- Discord Rich Presence ----------
-// En el launcher: "Jugando a CUR Studios Launcher". En un pack con su propia aplicación de Discord
-// (pack.discordAppId): "Jugando a <nombre de esa aplicación>" con el ícono del pack.
-// Si el pack no tiene aplicación, se usa la del launcher con el nombre del pack debajo.
+// "Jugando a X" es el nombre de la aplicación de Discord; debajo van dos líneas de detalle.
+//   En el menú:   CUR Studios Launcher · "En el menú" · "Viendo <pack elegido>"
+//   Preparando:   CUR Studios Launcher · "Preparando <pack>" · "Descargando y verificando archivos"
+//   Jugando:      <app del pack> · "Minecraft 1.21.1 · Fabric" · pack.discordText o "N mods"
+// Un pack sin aplicación propia usa la del launcher: "Jugando <pack>" · "Minecraft … · Loader".
 const presence = new DiscordPresence({ log: (m) => console.log('[discord]', m) });
 const LAUNCHER_STARTED = Date.now();
+const LOADER_NAMES = { vanilla: 'Vanilla', fabric: 'Fabric', forge: 'Forge' };
 const httpsUrl = (u) => (typeof u === 'string' && /^https:\/\//.test(u) ? u : undefined);
 const isDiscordId = (id) => /^\d{17,20}$/.test(String(id || ''));
+// Discord exige entre 2 y 128 caracteres por línea.
+const line = (s) => { s = String(s || '').trim(); return s.length >= 2 ? s.slice(0, 128) : undefined; };
+let viewingPackId = null; // pack elegido en la lista del launcher
 
-function showLauncherPresence() {
+const packName = (pack) => pack.name || pack.id;
+const gameLine = (pack) => `Minecraft ${pack.minecraft} · ${LOADER_NAMES[pack.loader?.type || 'vanilla'] || pack.loader.type}`;
+function extraLine(pack) {
+  if (pack.discordText) return pack.discordText;
+  const n = (pack.mods || []).length;
+  return n ? `${n} ${n === 1 ? 'mod' : 'mods'}` : undefined;
+}
+
+function launcherAssets(pack) {
   const d = config.discord || {};
+  const assets = { large_image: httpsUrl(d.image), large_text: config.name };
+  // El ícono del pack, en pequeño, cuando hay uno elegido.
+  if (pack && httpsUrl(pack.icon)) Object.assign(assets, { small_image: pack.icon, small_text: packName(pack) });
+  return assets;
+}
+
+function showLauncherPresence({ preparing } = {}) {
+  const d = config.discord || {};
+  const pack = preparing || packsCache.packs.find((p) => p.id === viewingPackId);
   presence.set(isDiscordId(d.clientId) ? d.clientId : null, {
-    assets: { large_image: httpsUrl(d.image), large_text: config.name },
+    details: line(preparing ? `Preparando ${packName(preparing)}` : 'En el menú'),
+    state: line(preparing ? 'Descargando y verificando archivos' : pack && `Viendo ${packName(pack)}`),
+    assets: launcherAssets(pack),
     timestamps: { start: LAUNCHER_STARTED },
     instance: false
   });
@@ -97,12 +122,19 @@ function showLauncherPresence() {
 
 function showPackPresence(pack, startedAt) {
   const d = config.discord || {};
-  const assets = { large_image: httpsUrl(pack.icon) || httpsUrl(d.image), large_text: pack.name || pack.id };
+  const assets = {
+    large_image: httpsUrl(pack.icon) || httpsUrl(d.image),
+    large_text: packName(pack),
+    small_image: httpsUrl(d.image),
+    small_text: config.name
+  };
   const timestamps = { start: startedAt };
   if (isDiscordId(pack.discordAppId)) {
-    presence.set(pack.discordAppId, { assets, timestamps, instance: false });
+    presence.set(pack.discordAppId, { details: line(gameLine(pack)), state: line(extraLine(pack)), assets, timestamps, instance: false });
   } else {
-    presence.set(isDiscordId(d.clientId) ? d.clientId : null, { details: pack.name || pack.id, assets, timestamps, instance: false });
+    presence.set(isDiscordId(d.clientId) ? d.clientId : null, {
+      details: line(`Jugando ${packName(pack)}`), state: line(gameLine(pack)), assets, timestamps, instance: false
+    });
   }
 }
 
@@ -121,6 +153,7 @@ ipcMain.handle('packs:load', async () => {
     cacheFile: path.join(DATA, 'packs-cache.json'),
     localFile: path.join(APP_ROOT, config.localPacksFile)
   });
+  if (!running) showLauncherPresence();
   return packsCache;
 });
 
@@ -159,7 +192,11 @@ ipcMain.handle('settings:set', (_e, patch) => {
   const allowed = {};
   if ('memoryMb' in patch) allowed.memoryMb = patch.memoryMb === null ? null : Math.max(1024, Number(patch.memoryMb) | 0);
   if ('hideOnLaunch' in patch) allowed.hideOnLaunch = !!patch.hideOnLaunch;
-  if ('lastPack' in patch) allowed.lastPack = String(patch.lastPack);
+  if ('lastPack' in patch) {
+    allowed.lastPack = String(patch.lastPack);
+    viewingPackId = allowed.lastPack;
+    if (!running) showLauncherPresence();
+  }
   if ('discordPresence' in patch) {
     allowed.discordPresence = !!patch.discordPresence;
     presence.setEnabled(allowed.discordPresence);
@@ -189,6 +226,7 @@ ipcMain.handle('game:launch', async (_e, packId) => {
   const settings = await readSettings();
   const memoryMb = settings.memoryMb || pack.memory?.recommended || 4096;
   send('game:state', { state: 'preparing', packId });
+  showLauncherPresence({ preparing: pack });
 
   try {
     const authorization = await accounts.launchAuth();
@@ -217,6 +255,7 @@ ipcMain.handle('game:launch', async (_e, packId) => {
     });
   } catch (err) {
     running = null;
+    showLauncherPresence();
     send('game:state', { state: 'idle', packId, error: err.message });
   }
 });
@@ -281,7 +320,9 @@ ipcMain.handle('update:install', () => {
 app.whenReady().then(async () => {
   createWindow();
   setupUpdater();
-  presence.setEnabled((await readSettings()).discordPresence !== false);
+  const settings = await readSettings();
+  viewingPackId = settings.lastPack;
+  presence.setEnabled(settings.discordPresence !== false);
   showLauncherPresence();
 });
 

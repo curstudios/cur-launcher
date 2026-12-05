@@ -39,8 +39,14 @@ Cada vez que subes un cambio de ese archivo a la rama `main`, los jugadores lo v
 
 ### c) Discord Rich Presence
 Si el jugador tiene Discord de escritorio abierto, su perfil muestra:
-- En el launcher: **Jugando a CUR Studios Launcher**, con el logo.
-- Dentro de un pack: **Jugando a <nombre del pack>**, con el ícono cuadrado del pack y el tiempo jugado.
+
+| Momento | Jugando a… | Línea 1 | Línea 2 |
+|---|---|---|---|
+| En el launcher | CUR Studios Launcher | En el menú | Viendo <pack elegido> |
+| Preparando el juego | CUR Studios Launcher | Preparando <pack> | Descargando y verificando archivos |
+| Dentro de un pack | <nombre del pack> | Minecraft 1.21.1 · Fabric | Texto extra del pack, o «5 mods» |
+
+Dentro del pack se ve su ícono cuadrado en grande, el logo del launcher en pequeño y el tiempo jugado. El **texto extra** se pone en el panel de admin → **Discord** (por ejemplo «Temporada 2 · Evento de Navidad»).
 
 Discord siempre muestra «Jugando a» con el **nombre de la aplicación de Discord**, así que hace falta una aplicación por nombre:
 1. En https://discord.com/developers/applications pulsa **New Application** y ponle el nombre exacto (`CUR Studios Launcher`, `KintsugiLand Rebirth`…).
@@ -141,6 +147,7 @@ Necesita Git instalado y una sesión con permiso para subir a `curstudios/cur-la
 | `logo` | PNG con fondo transparente que reemplaza el nombre en grande sobre el fondo. Si no carga, se muestra el nombre. |
 | `files` | Archivos extra, como configs: `{ "path": "config/x.json", "url": "...", "sha1": "..." }`. Se instalan una sola vez. Con `"overwrite": true` se reemplazan siempre. |
 | `discordAppId` | Application ID de Discord para mostrar «Jugando a <nombre del pack>» (ver 1.c). |
+| `discordText` | Segunda línea en Discord mientras se juega el pack (2 a 128 caracteres). Sin ella se muestra la cantidad de mods. |
 | `allowUserMods` | `true` permite que el jugador agregue sus propios mods (por defecto se borran). |
 
 ### Agregar mods desde la línea de comandos

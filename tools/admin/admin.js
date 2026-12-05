@@ -245,6 +245,8 @@ function renderEditor() {
   }
   $('f-address').value = p.server?.address || '';
   $('f-discord').value = p.discordAppId || '';
+  $('f-discord-text').value = p.discordText || '';
+  renderDiscordHint();
   $('f-allow-user-mods').checked = !!p.allowUserMods;
   $('mod-search').value = '';
   $('search-results').classList.add('hidden');
@@ -281,6 +283,7 @@ function bindInputs() {
     setField(p.loader, 'version', v.trim());
   });
   text('f-discord', (p, v) => setField(p, 'discordAppId', v.replace(/\s/g, '')));
+  text('f-discord-text', (p, v) => setField(p, 'discordText', v));
   text('f-address', (p, v) => {
     if (v.trim()) p.server = { ...(p.server || {}), address: v };
     else delete p.server;
@@ -325,8 +328,19 @@ function bindInputs() {
   });
 }
 
+/** Explica cómo se verá en Discord, con los datos actuales del pack. */
+function renderDiscordHint() {
+  const p = current();
+  const n = (p.mods || []).length;
+  const fallback = n ? `${n} ${n === 1 ? 'mod' : 'mods'}` : 'nada';
+  $('f-discord-text').placeholder = n ? fallback : 'Ej.: Temporada 2 · Evento de Navidad';
+  $('f-discord-text-hint').textContent =
+    `Se ve debajo de «Minecraft ${p.minecraft || '?'} · ${LOADER_NAMES[p.loader?.type || 'vanilla']}». Si lo dejas vacío, se muestra ${fallback === 'nada' ? 'solo esa línea' : `«${fallback}»`}.`;
+}
+
 const onGameChanged = () => {
   renderTitle();
+  renderDiscordHint();
   renderLoaderVersion();
   renderMods();
 };
@@ -429,6 +443,7 @@ function renderMods() {
   $('btn-mod-url').disabled = vanilla;
   $('btn-mods-update').disabled = vanilla || !mods.some((m) => m.modrinth);
   $('mod-count').textContent = vanilla ? '' : String(mods.length);
+  renderDiscordHint();
 
   const warn = $('compat-warn');
   const was = state.compatFor.get(keyOf(p));
@@ -679,7 +694,7 @@ function showErrors(errors) {
 }
 
 function focusField(field) {
-  const map = { discordAppId: 'f-discord', id: 'f-id', name: 'f-name', minecraft: 'f-minecraft', loaderVersion: 'f-loader-version', memory: 'f-memory', mods: 'mod-search' };
+  const map = { discordAppId: 'f-discord', discordText: 'f-discord-text', id: 'f-id', name: 'f-name', minecraft: 'f-minecraft', loaderVersion: 'f-loader-version', memory: 'f-memory', mods: 'mod-search' };
   const node = $(map[field]);
   if (node) { node.scrollIntoView({ block: 'center' }); node.focus(); }
 }
