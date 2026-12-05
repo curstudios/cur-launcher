@@ -52,7 +52,7 @@ function toast(text, action) {
   if (action) t.append(el('button', { class: 'btn light small', text: action.label, onclick: action.run }));
   t.classList.add('show');
   clearTimeout(toastTimer);
-  if (!action) toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  if (!action || action.timeout) toastTimer = setTimeout(() => t.classList.remove('show'), action?.timeout || 2800);
 }
 
 function applyAccent(hex) {
@@ -359,6 +359,7 @@ api.onState(({ state: s, error }) => {
     if (error) showError(error);
   }
   updatePlayButton();
+  renderUpdate();
 });
 
 let copyTimer;
@@ -390,7 +391,9 @@ $('btn-settings').addEventListener('click', () => {
   $('ram').value = s.memoryMb || Math.min(4096, maxMb);
   $('ram-auto').checked = !s.memoryMb;
   $('hide-launch').checked = s.hideOnLaunch;
-  $('version-info').textContent = `${state.info.name} v${state.info.version} · RAM del equipo: ${(state.info.totalMemMb / 1024).toFixed(1)} GB`;
+  $('app-version').textContent = state.info.version;
+  $('version-info').textContent = `RAM del equipo: ${(state.info.totalMemMb / 1024).toFixed(1)} GB`;
+  renderUpdate();
   renderRam();
   openModal('settings');
 });
@@ -414,8 +417,83 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') for (const m of document.querySelectorAll('.modal')) closeModal(m.id);
 });
 
-api.onUpdate(({ version }) => {
-  toast(`Versión ${version} lista para instalar`, { label: 'Reiniciar', run: () => api.installUpdate() });
+// ---------- actualizaciones del launcher ----------
+let updateInfo = { state: 'idle' };
+let updateToastShown = false;
+let installing = false;
+
+async function installUpdate() {
+  installing = true;
+  renderUpdate();
+  const res = await api.update.install();
+  if (!res.ok) {
+    installing = false;
+    renderUpdate();
+    toast(res.error);
+  }
+}
+
+function renderUpdate() {
+  const u = updateInfo;
+  const gameBusy = state.gameState !== 'idle';
+
+  // Tarjeta en la barra lateral: solo cuando hay una versión nueva.
+  const card = $('update-card');
+  const visible = u.state === 'downloading' || u.state === 'ready';
+  card.classList.toggle('hidden', !visible);
+  card.classList.toggle('ready', u.state === 'ready');
+  if (visible) {
+    $('update-card-title').textContent = u.state === 'ready' ? `Versión ${u.version} lista` : `Descargando versión ${u.version}`;
+    $('update-card-sub').textContent = u.state === 'ready'
+      ? (gameBusy ? 'Cierra Minecraft para actualizar.' : 'Tarda unos segundos y se vuelve a abrir.')
+      : `${u.percent || 0}%`;
+    $('update-card-bar').style.transform = `scaleX(${(u.percent || 0) / 100})`;
+    const btn = $('btn-update-card');
+    btn.classList.toggle('hidden', u.state !== 'ready');
+    btn.disabled = gameBusy || installing;
+    btn.textContent = installing ? 'Actualizando…' : 'Actualizar ahora';
+  }
+
+  // Sección en Ajustes.
+  const texts = {
+    dev: 'Las actualizaciones solo funcionan en la versión instalada.',
+    idle: 'Buscando actualizaciones…',
+    checking: 'Buscando actualizaciones…',
+    none: 'Tienes la última versión.',
+    downloading: `Descargando la versión ${u.version}… ${u.percent || 0}%`,
+    ready: `La versión ${u.version} está lista para instalar.`,
+    error: u.error || 'No se pudo buscar actualizaciones.'
+  };
+  $('update-status').textContent = texts[u.state] || '';
+  $('update-status').classList.toggle('error-text', u.state === 'error');
+  const check = $('btn-update-check');
+  check.className = u.state === 'ready' ? 'btn light small' : 'btn ghost small';
+  check.textContent = u.state === 'ready' ? (installing ? 'Actualizando…' : 'Actualizar ahora')
+    : u.state === 'checking' ? 'Buscando…'
+    : u.state === 'downloading' ? 'Descargando…'
+    : 'Buscar actualizaciones';
+  check.disabled = ['dev', 'checking', 'downloading'].includes(u.state) || installing || (u.state === 'ready' && gameBusy);
+}
+
+function onUpdateState(u) {
+  updateInfo = u;
+  renderUpdate();
+  if (u.state === 'ready' && !updateToastShown) {
+    updateToastShown = true;
+    toast(`Hay una versión nueva del launcher (${u.version})`, {
+      label: 'Actualizar',
+      timeout: 10000, // la tarjeta de la barra lateral queda fija
+      run: () => { $('toast').classList.remove('show'); installUpdate(); }
+    });
+  }
+}
+
+api.update.onState(onUpdateState);
+$('btn-update-card').addEventListener('click', installUpdate);
+$('btn-update-check').addEventListener('click', async () => {
+  if (updateInfo.state === 'ready') return installUpdate();
+  onUpdateState({ ...updateInfo, state: 'checking' });
+  onUpdateState(await api.update.check());
 });
 
 // ---------- inicio ----------
@@ -426,6 +504,7 @@ api.onUpdate(({ version }) => {
   document.title = state.info.name;
   [state.account, state.settings] = await Promise.all([api.account.get(), api.settings.get()]);
   renderAccount();
+  onUpdateState(await api.update.get());
   await loadPacks();
   $('loading').classList.add('done');
   setTimeout(() => $('loading').classList.add('hidden'), 320);

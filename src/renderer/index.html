@@ -17,6 +17,7 @@
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
     <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></symbol>
     <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
   </svg>
@@ -50,6 +51,18 @@
     <aside class="sidebar">
       <div class="side-label">Servidores</div>
       <ul id="pack-list" class="pack-list"></ul>
+
+      <div id="update-card" class="update-card hidden" role="status" aria-live="polite">
+        <div class="update-head">
+          <svg class="ic"><use href="#i-download"/></svg>
+          <div class="update-info">
+            <div id="update-card-title" class="update-title"></div>
+            <div id="update-card-sub" class="update-sub"></div>
+          </div>
+        </div>
+        <div id="update-card-progress" class="progress update-progress"><div id="update-card-bar" class="progress-bar"></div></div>
+        <button id="btn-update-card" class="btn light small wide hidden">Actualizar ahora</button>
+      </div>
 
       <nav class="side-nav">
         <button id="btn-discord" class="nav-row"><svg class="ic"><use href="#i-chat"/></svg>Discord</button>
@@ -118,6 +131,13 @@
       </div>
       <label class="check"><input id="ram-auto" type="checkbox" /> Usar lo recomendado por cada pack</label>
       <label class="check"><input id="hide-launch" type="checkbox" /> Ocultar el launcher mientras juego</label>
+      <div class="update-row">
+        <div class="update-row-info">
+          <div>Versión <span id="app-version" class="value"></span></div>
+          <div id="update-status" class="hint flush"></div>
+        </div>
+        <button id="btn-update-check" class="btn ghost small">Buscar actualizaciones</button>
+      </div>
       <p id="version-info" class="hint"></p>
       <div class="modal-actions"><button id="settings-close" class="btn light">Listo</button></div>
     </div>

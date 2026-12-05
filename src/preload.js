@@ -32,8 +32,12 @@ contextBridge.exposeInMainWorld('launcher', {
   launch: (packId) => ipcRenderer.invoke('game:launch', packId),
   openInstance: (packId) => ipcRenderer.invoke('instance:open', packId),
   openExternal: (url) => ipcRenderer.invoke('shell:open', url),
-  installUpdate: () => ipcRenderer.invoke('update:install'),
+  update: {
+    get: () => ipcRenderer.invoke('update:get'),
+    check: () => ipcRenderer.invoke('update:check'),
+    install: () => ipcRenderer.invoke('update:install'),
+    onState: on('update:state')
+  },
   onProgress: on('game:progress'),
-  onState: on('game:state'),
-  onUpdate: on('update:ready')
+  onState: on('game:state')
 });

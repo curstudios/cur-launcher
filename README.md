@@ -36,6 +36,12 @@ Cada vez que subes un cambio de ese archivo a la rama `main`, los jugadores lo v
 ### c) Actualizaciones automáticas
 En `package.json`, `build.publish` ya apunta a `curstudios/cur-launcher`. Los instaladores se publican en los Releases de este repo.
 
+El launcher busca una versión nueva al abrirse y cada 30 minutos mientras está abierto, y la descarga solo. Cuando está lista:
+- En la barra lateral aparece **Versión X lista** con el botón **Actualizar ahora**: se instala en unos segundos y el launcher se vuelve a abrir.
+- Si el jugador no la pulsa, se instala sola la próxima vez que cierre el launcher.
+- Mientras Minecraft está abierto no se puede actualizar (el botón se desactiva hasta cerrar el juego).
+- En **Ajustes** se ve la versión instalada y el botón **Buscar actualizaciones**.
+
 ---
 
 ## 2. Probar y compilar

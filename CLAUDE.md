@@ -19,7 +19,7 @@ Launcher de Minecraft (Electron) para la comunidad de Discord de CUR Studios. El
 - `npm run packs -- add <packId> <slugs de Modrinth...>` / `add-url` / `update` / `remove` / `list`: edita `packs/packs.json`
 
 ## Estructura
-- `src/main/main.js`: ventana, IPC, ajustes, auto-update
+- `src/main/main.js`: ventana, IPC, ajustes, auto-update (busca al abrir y cada 30 min, descarga solo; el renderer muestra una tarjeta "Actualizar ahora" en la barra lateral y el estado en Ajustes; bloqueado mientras el juego está abierto; si no se pulsa, se instala al cerrar)
 - `src/main/auth.js`: cuentas; el refresh token de Microsoft se guarda cifrado con `safeStorage`
 - `src/main/skins.js`: API de skins/capas de Mojang y galería local
 - `src/main/game.js`, `packs.js`, `java.js`, `download.js`: Java automático (Adoptium), loaders, sincronización de mods con sha1, lanzamiento con minecraft-launcher-core

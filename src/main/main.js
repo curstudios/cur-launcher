@@ -185,15 +185,66 @@ ipcMain.handle('game:launch', async (_e, packId) => {
   }
 });
 
-ipcMain.handle('update:install', () => autoUpdater.quitAndInstall());
+// ---------- Actualizaciones del launcher ----------
+// Se buscan al abrir y cada 30 minutos. La versión nueva se descarga sola; el jugador elige
+// cuándo reiniciar con "Actualizar", y si no lo hace se instala sola al cerrar el launcher.
+const UPDATE_EVERY_MS = 30 * 60 * 1000;
+let update = { state: app.isPackaged ? 'idle' : 'dev', version: null, percent: 0, error: null };
+
+function setUpdate(patch) {
+  update = { ...update, ...patch };
+  send('update:state', update);
+}
+
+const busyUpdating = () => ['downloading', 'ready'].includes(update.state);
+
+async function checkForUpdates() {
+  if (!app.isPackaged || busyUpdating()) return update;
+  try {
+    await autoUpdater.checkForUpdates();
+  } catch (err) {
+    setUpdate({ state: 'error', error: updateError(err) });
+  }
+  return update;
+}
+
+function updateError(err) {
+  const msg = String(err?.message || err).split('\n')[0];
+  if (/ENOTFOUND|ECONNREFUSED|ETIMEDOUT|ECONNRESET|net::/i.test(msg)) return 'Sin conexión: no se pudo buscar actualizaciones.';
+  return `No se pudo actualizar (${msg}).`;
+}
+
+function setupUpdater() {
+  if (!app.isPackaged) return;
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.on('checking-for-update', () => { if (!busyUpdating()) setUpdate({ state: 'checking', error: null }); });
+  autoUpdater.on('update-not-available', () => setUpdate({ state: 'none', error: null }));
+  autoUpdater.on('update-available', (info) => setUpdate({ state: 'downloading', version: info.version, percent: 0, error: null }));
+  autoUpdater.on('download-progress', (p) => setUpdate({ state: 'downloading', percent: Math.floor(p.percent) }));
+  autoUpdater.on('update-downloaded', (info) => setUpdate({ state: 'ready', version: info.version, percent: 100 }));
+  autoUpdater.on('error', (err) => {
+    // Si ya estaba descargada, un error posterior (por ejemplo al volver a buscar) no la invalida.
+    if (update.state !== 'ready') setUpdate({ state: 'error', error: updateError(err) });
+  });
+  checkForUpdates();
+  setInterval(checkForUpdates, UPDATE_EVERY_MS);
+}
+
+ipcMain.handle('update:get', () => update);
+ipcMain.handle('update:check', () => checkForUpdates());
+ipcMain.handle('update:install', () => {
+  if (update.state !== 'ready') return { ok: false, error: 'La actualización todavía no está descargada.' };
+  if (running) return { ok: false, error: 'Cierra Minecraft antes de actualizar el launcher.' };
+  // Instalación silenciosa y vuelve a abrir el launcher al terminar.
+  setImmediate(() => autoUpdater.quitAndInstall(true, true));
+  return { ok: true };
+});
 
 // ---------- Ciclo de vida ----------
 app.whenReady().then(() => {
   createWindow();
-  if (app.isPackaged) {
-    autoUpdater.on('update-downloaded', (info) => send('update:ready', { version: info.version }));
-    autoUpdater.checkForUpdates().catch(() => {});
-  }
+  setupUpdater();
 });
 
 app.on('window-all-closed', () => {
