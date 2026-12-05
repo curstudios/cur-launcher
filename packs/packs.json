@@ -22,11 +22,55 @@
       "discordAppId": "1578905645841776730",
       "changelog": [
         {
-          "title": "Primer dia del servidor!",
-          "date": "2026-12-04"
+          "title": "Se agregaron los mods y se hicieron pruebas",
+          "date": "2026-12-05",
+          "notes": [
+            "Muy epicas!",
+            "de verdad."
+          ]
         }
       ],
       "mods": [
+        {
+          "name": "3D Skin Layers",
+          "modrinth": "3dskinlayers",
+          "version": "1.11.4",
+          "file": "skinlayers3d-fabric-1.11.4-mc1.21.1.jar",
+          "url": "https://cdn.modrinth.com/data/zV5r3pPn/versions/U5tvqtlF/skinlayers3d-fabric-1.11.4-mc1.21.1.jar",
+          "sha1": "59b73891befcbd20a977a903eac8e212287a31f8"
+        },
+        {
+          "name": "AppleSkin",
+          "modrinth": "appleskin",
+          "version": "3.0.6+mc1.21",
+          "file": "appleskin-fabric-mc1.21-3.0.6.jar",
+          "url": "https://cdn.modrinth.com/data/EsAfCjCV/versions/b5ZiCjAr/appleskin-fabric-mc1.21-3.0.6.jar",
+          "sha1": "97452cfadfde1f8f8c67838643019eabafa58fbb"
+        },
+        {
+          "name": "Cloth Config API",
+          "modrinth": "cloth-config",
+          "version": "15.0.140+fabric",
+          "file": "cloth-config-15.0.140-fabric.jar",
+          "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/HpMb5wGb/cloth-config-15.0.140-fabric.jar",
+          "sha1": "5d82342a2df53fd6df712bfdd583a811572918a4"
+        },
+        {
+          "name": "Craftify",
+          "modrinth": "craftify",
+          "version": "1.16.0",
+          "file": "Craftify-1.21-1.16.0-fabric.jar",
+          "url": "https://cdn.modrinth.com/data/nrJ2NpD0/versions/tFOP1yXt/Craftify-1.21-1.16.0-fabric.jar",
+          "sha1": "ff9f7ac868af2e52b0771f2171bb0fc789fc9880"
+        },
+        {
+          "name": "Dungeons and Taverns",
+          "modrinth": "dungeons-and-taverns",
+          "version": "v4.4.4+mod",
+          "file": "dungeons-and-taverns-v4.4.4.jar",
+          "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/EUlNXs9V/dungeons-and-taverns-v4.4.4.jar",
+          "sha1": "68c6f0dea960ce94f55f1f05d8893623da207be8"
+        },
         {
           "name": "Fabric API",
           "modrinth": "fabric-api",
@@ -36,28 +80,92 @@
           "sha1": "075a98bb7ad393f2965f10a129302074e1d61074"
         },
         {
-          "name": "Iris Shaders",
-          "modrinth": "iris",
-          "version": "1.7.6+1.20.1",
-          "file": "iris-1.7.6+mc1.20.1.jar",
-          "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/s5eFLITc/iris-1.7.6%2Bmc1.20.1.jar",
-          "sha1": "880c0b9ce38bb4997645793407c1801df83f4233"
+          "name": "Fabric Language Kotlin",
+          "modrinth": "fabric-language-kotlin",
+          "version": "1.14.4+kotlin.2.5.0",
+          "file": "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
+          "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar",
+          "sha1": "0f6486d270a42d8004139b593fee2367756a3b2b"
         },
         {
-          "name": "Lithium",
-          "modrinth": "lithium",
-          "version": "mc1.20.1-0.11.4-fabric",
-          "file": "lithium-fabric-mc1.20.1-0.11.4.jar",
-          "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/iEcXOkz4/lithium-fabric-mc1.20.1-0.11.4.jar",
-          "sha1": "048227ed60a3005cf9fa55880dfe0cf20b0ba680"
+          "name": "Fusion (Connected Textures)",
+          "modrinth": "fusion-connected-textures",
+          "version": "1.3.17-fabric-mc1.21",
+          "file": "fusion-1.3.17-fabric-mc1.21.jar",
+          "url": "https://cdn.modrinth.com/data/p19vrgc2/versions/utBaG01R/fusion-1.3.17-fabric-mc1.21.jar",
+          "sha1": "0e6cad069a33f73b5a1d37ad8248a137b01dc215"
         },
         {
-          "name": "Mod Menu",
-          "modrinth": "modmenu",
-          "version": "7.2.2",
-          "file": "modmenu-7.2.2.jar",
-          "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/lEkperf6/modmenu-7.2.2.jar",
-          "sha1": "099c68feeb74887cbbbd8ce9a27c6123804a2c5a"
+          "name": "Immersive Melodies",
+          "modrinth": "immersive-melodies",
+          "version": "0.8.6+1.21.1",
+          "file": "immersive_melodies-fabric-0.8.6+1.21.1.jar",
+          "url": "https://cdn.modrinth.com/data/TaSmHw8V/versions/JO8KXeIQ/immersive_melodies-fabric-0.8.6%2B1.21.1.jar",
+          "sha1": "f6ad8d8c9ef7df08989040f07026df334fb869f0"
+        },
+        {
+          "name": "Incendium Legacy",
+          "modrinth": "incendium",
+          "version": "5.4.4",
+          "file": "Incendium_1.21.x_v5.4.4.jar",
+          "url": "https://cdn.modrinth.com/data/ZVzW5oNS/versions/7mVvV9Th/Incendium_1.21.x_v5.4.4.jar",
+          "sha1": "40da6da25ec45c4d88447733255e4281b6f22fef"
+        },
+        {
+          "name": "Jesus Roulette",
+          "modrinth": "jesus-roulette",
+          "version": "1.0.1",
+          "file": "jesus-roulette-1.0.1-1.21.x.jar",
+          "url": "https://cdn.modrinth.com/data/lIhCfo35/versions/GZMmIvnj/jesus-roulette-1.0.1-1.21.x.jar",
+          "sha1": "a5af1defc7f51ef463d3b1bb4e7f8355cd7c98db"
+        },
+        {
+          "name": "Just Poker",
+          "modrinth": "just-poker",
+          "version": "1.3.1",
+          "file": "just_poker-fabric-1.21.1-1.3.1.jar",
+          "url": "https://cdn.modrinth.com/data/LJxszJoe/versions/6k9guXn4/just_poker-fabric-1.21.1-1.3.1.jar",
+          "sha1": "6cf136eea952d65d01d562d619a438bd82b8588b"
+        },
+        {
+          "name": "Lootr",
+          "modrinth": "lootr",
+          "version": "1.21.1-1.11.38.127",
+          "file": "lootr-fabric-1.21.1-1.11.38.127.jar",
+          "url": "https://cdn.modrinth.com/data/EltpO5cN/versions/nar56EsW/lootr-fabric-1.21.1-1.11.38.127.jar",
+          "sha1": "6671786d4c36a33dcefff85d757022c2a8ed535f"
+        },
+        {
+          "name": "Moonlight Lib",
+          "modrinth": "moonlight",
+          "version": "1.21.1-3.9.2",
+          "file": "moonlight-1.21.1-3.9.2-fabric.jar",
+          "url": "https://cdn.modrinth.com/data/twkfQtEc/versions/K8wron21/moonlight-1.21.1-3.9.2-fabric.jar",
+          "sha1": "4916b7e98a5caf423e4d0596bbb9b6a22175774f"
+        },
+        {
+          "name": "Nullscape",
+          "modrinth": "nullscape",
+          "version": "1.2.14",
+          "file": "Nullscape_1.21.x_v1.2.14.jar",
+          "url": "https://cdn.modrinth.com/data/LPjGiSO4/versions/3fv8O3xX/Nullscape_1.21.x_v1.2.14.jar",
+          "sha1": "ae8e1cbd5de6cf6f450bb44cd69cd284dad690dd"
+        },
+        {
+          "name": "Rechiseled",
+          "modrinth": "rechiseled",
+          "version": "1.2.6-fabric-mc1.21",
+          "file": "rechiseled-1.2.6-fabric-mc1.21.jar",
+          "url": "https://cdn.modrinth.com/data/B0g2vT6l/versions/7411ZFAs/rechiseled-1.2.6-fabric-mc1.21.jar",
+          "sha1": "627ce63b5f25a60707d7f8d9a9c336217a2f3c9a"
+        },
+        {
+          "name": "Simple Voice Chat",
+          "modrinth": "simple-voice-chat",
+          "version": "fabric-1.21.1-2.6.22",
+          "file": "voicechat-fabric-1.21.1-2.6.22.jar",
+          "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/VS5X7jZd/voicechat-fabric-1.21.1-2.6.22.jar",
+          "sha1": "2b3f229ed746955b756807a92e09e9a32d636776"
         },
         {
           "name": "Sodium",
@@ -66,6 +174,118 @@
           "file": "sodium-fabric-0.5.13+mc1.20.1.jar",
           "url": "https://cdn.modrinth.com/data/AANobbMI/versions/OihdIimA/sodium-fabric-0.5.13%2Bmc1.20.1.jar",
           "sha1": "bcdbf37d9494e405cba210d7a80ed58e756297b5"
+        },
+        {
+          "name": "SuperMartijn642's Config Lib",
+          "modrinth": "supermartijn642s-config-lib",
+          "version": "1.1.8-fabric-mc1.21",
+          "file": "supermartijn642configlib-1.1.8-fabric-mc1.21.jar",
+          "url": "https://cdn.modrinth.com/data/LN9BxssP/versions/euSlaAtA/supermartijn642configlib-1.1.8-fabric-mc1.21.jar",
+          "sha1": "8427e42f1db8ea7b4b6c21cc94bfcfa398f0ff63"
+        },
+        {
+          "name": "SuperMartijn642's Core Lib",
+          "modrinth": "supermartijn642s-core-lib",
+          "version": "1.1.26b-fabric-mc1.21",
+          "file": "supermartijn642corelib-1.1.26b-fabric-mc1.21.jar",
+          "url": "https://cdn.modrinth.com/data/rOUBggPv/versions/UVzpofSp/supermartijn642corelib-1.1.26b-fabric-mc1.21.jar",
+          "sha1": "ee11c594fc33675451fe403ec37988861888457f"
+        },
+        {
+          "name": "Supplementaries",
+          "modrinth": "supplementaries",
+          "version": "1.21.1-4.1.4",
+          "file": "supplementaries-1.21.1-4.1.4-fabric.jar",
+          "url": "https://cdn.modrinth.com/data/fFEIiSDQ/versions/RLkOW7T7/supplementaries-1.21.1-4.1.4-fabric.jar",
+          "sha1": "b69c68be4bd4cca7fd5afeac17f9cf4aa1138e6b"
+        },
+        {
+          "name": "WannaPlayChess?",
+          "modrinth": "wannaplaychess",
+          "version": "1.0.0",
+          "file": "wanna_play_chess-1.0+1.21-1.21.1.jar",
+          "url": "https://cdn.modrinth.com/data/RBYH4web/versions/aEJDsPOl/wanna_play_chess-1.0%2B1.21-1.21.1.jar",
+          "sha1": "15ff4f2c7ce5a3f5352346f1fbbba7104d8ba8c1"
+        },
+        {
+          "name": "YUNG's API",
+          "modrinth": "yungs-api",
+          "version": "1.21.1-Fabric-5.1.9",
+          "file": "YungsApi-1.21.1-Fabric-5.1.9.jar",
+          "url": "https://cdn.modrinth.com/data/Ua7DFN59/versions/9rzwORd6/YungsApi-1.21.1-Fabric-5.1.9.jar",
+          "sha1": "28f46d1f21cf5b1ccb2efbccda6ba66ab2168407"
+        },
+        {
+          "name": "YUNG's Better Desert Temples",
+          "modrinth": "yungs-better-desert-temples",
+          "version": "1.21.1-Fabric-4.1.5",
+          "file": "YungsBetterDesertTemples-1.21.1-Fabric-4.1.5.jar",
+          "url": "https://cdn.modrinth.com/data/XNlO7sBv/versions/M6eeDRkC/YungsBetterDesertTemples-1.21.1-Fabric-4.1.5.jar",
+          "sha1": "cdefe7b69ea8f3d14dffbad19024a85cccc9478a"
+        },
+        {
+          "name": "YUNG's Better Dungeons",
+          "modrinth": "yungs-better-dungeons",
+          "version": "1.21.1-Fabric-5.1.4",
+          "file": "YungsBetterDungeons-1.21.1-Fabric-5.1.4.jar",
+          "url": "https://cdn.modrinth.com/data/o1C1Dkj5/versions/fQ7EjDPE/YungsBetterDungeons-1.21.1-Fabric-5.1.4.jar",
+          "sha1": "1596a14713ed6c1d9deb5a3a328774e9bfa39de6"
+        },
+        {
+          "name": "YUNG's Better End Island",
+          "modrinth": "yungs-better-end-island",
+          "version": "1.21.1-Fabric-3.1.2",
+          "file": "YungsBetterEndIsland-1.21.1-Fabric-3.1.2.jar",
+          "url": "https://cdn.modrinth.com/data/2BwBOmBQ/versions/zpUYcjIg/YungsBetterEndIsland-1.21.1-Fabric-3.1.2.jar",
+          "sha1": "22baef6e01ec03f9c340ce79750954557ef0a758"
+        },
+        {
+          "name": "YUNG's Better Jungle Temples",
+          "modrinth": "yungs-better-jungle-temples",
+          "version": "1.21.1-Fabric-3.1.2",
+          "file": "YungsBetterJungleTemples-1.21.1-Fabric-3.1.2.jar",
+          "url": "https://cdn.modrinth.com/data/z9Ve58Ih/versions/uiGCmR8O/YungsBetterJungleTemples-1.21.1-Fabric-3.1.2.jar",
+          "sha1": "e07884b736c40c6bc7632eb6ae57b7642f96128f"
+        },
+        {
+          "name": "YUNG's Better Mineshafts",
+          "modrinth": "yungs-better-mineshafts",
+          "version": "1.21.1-Fabric-5.1.1",
+          "file": "YungsBetterMineshafts-1.21.1-Fabric-5.1.1.jar",
+          "url": "https://cdn.modrinth.com/data/HjmxVlSr/versions/4ybDuGhA/YungsBetterMineshafts-1.21.1-Fabric-5.1.1.jar",
+          "sha1": "109ff2fb19cd42d1731ea4ed17efbd9b5c1187dc"
+        },
+        {
+          "name": "YUNG's Better Nether Fortresses",
+          "modrinth": "yungs-better-nether-fortresses",
+          "version": "1.21.1-Fabric-3.1.5",
+          "file": "YungsBetterNetherFortresses-1.21.1-Fabric-3.1.5.jar",
+          "url": "https://cdn.modrinth.com/data/Z2mXHnxP/versions/gxBGYcIL/YungsBetterNetherFortresses-1.21.1-Fabric-3.1.5.jar",
+          "sha1": "99096e90aba45f3fb4eec5b9daa8acdb6497fa72"
+        },
+        {
+          "name": "YUNG's Better Ocean Monuments",
+          "modrinth": "yungs-better-ocean-monuments",
+          "version": "1.21.1-Fabric-4.1.2",
+          "file": "YungsBetterOceanMonuments-1.21.1-Fabric-4.1.2.jar",
+          "url": "https://cdn.modrinth.com/data/3dT9sgt4/versions/TGK6gpeO/YungsBetterOceanMonuments-1.21.1-Fabric-4.1.2.jar",
+          "sha1": "e8b566f5c941018cbd0bf8a32aa4c4ea3a410bfd"
+        },
+        {
+          "name": "YUNG's Better Strongholds",
+          "modrinth": "yungs-better-strongholds",
+          "version": "1.21.1-Fabric-5.1.3",
+          "file": "YungsBetterStrongholds-1.21.1-Fabric-5.1.3.jar",
+          "url": "https://cdn.modrinth.com/data/kidLKymU/versions/uYZShp1p/YungsBetterStrongholds-1.21.1-Fabric-5.1.3.jar",
+          "sha1": "1ef8824995ea5e4e556b354d3195a3187aa1602f"
+        },
+        {
+          "name": "YUNG's Better Witch Huts",
+          "modrinth": "yungs-better-witch-huts",
+          "version": "1.21.1-Fabric-4.1.1",
+          "file": "YungsBetterWitchHuts-1.21.1-Fabric-4.1.1.jar",
+          "url": "https://cdn.modrinth.com/data/t5FRdP87/versions/bdpPtvTn/YungsBetterWitchHuts-1.21.1-Fabric-4.1.1.jar",
+          "sha1": "52389a853f0b0d7d134147a1be842675e5c67e40"
         }
       ]
     }
