@@ -21,6 +21,7 @@ Launcher de Minecraft (Electron) para la comunidad de Discord de CUR Studios. El
 ## Estructura
 - `src/main/main.js`: ventana, IPC, ajustes, auto-update (busca al abrir y cada 30 min, descarga solo; el renderer muestra una tarjeta "Actualizar ahora" en la barra lateral y el estado en Ajustes; bloqueado mientras el juego está abierto; si no se pulsa, se instala al cerrar)
 - `src/main/auth.js`: cuentas; el refresh token de Microsoft se guarda cifrado con `safeStorage`
+- `src/main/discord.js`: Rich Presence por IPC local (pipe discord-ipc-N, sin dependencias). «Jugando a X» es el nombre de la aplicación de Discord: el launcher usa `config.discord.clientId` y al jugar cambia a `pack.discordAppId` si existe (si no, usa la del launcher con el nombre del pack en `details`). Imágenes por URL https (`config.discord.image`, `pack.icon`). Sin botones (decisión del dueño). Ajuste `discordPresence`.
 - `src/main/skins.js`: API de skins/capas de Mojang y galería local
 - `src/main/game.js`, `packs.js`, `java.js`, `download.js`: Java automático (Adoptium), loaders, sincronización de mods con sha1, lanzamiento con minecraft-launcher-core
 - `src/renderer/`: interfaz (`app.js`, `skin.js`, `scene.js`, `styles.css`). CSP estricta: sin estilos ni scripts inline, el contenido remoto se inserta con `textContent`.

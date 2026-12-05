@@ -136,7 +136,7 @@ async function publish(message) {
 
 // ---------- packs.json ----------
 const PACK_KEYS = ['id', 'name', 'description', 'status', 'version', 'minecraft', 'loader', 'server', 'memory',
-  'icon', 'logo', 'background', 'allowUserMods', 'changelog', 'mods', 'files'];
+  'icon', 'logo', 'background', 'discordAppId', 'allowUserMods', 'changelog', 'mods', 'files'];
 
 const isEmpty = (v) => v === undefined || v === null || v === '' ||
   (typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length === 0);
@@ -157,7 +157,7 @@ function normalizePack(pack) {
       .filter((c) => c.title || c.notes.length)
       .map((c) => Object.fromEntries(Object.entries(c).filter(([, v]) => !isEmpty(v) && !(Array.isArray(v) && !v.length))));
   }
-  for (const k of ['name', 'description', 'version', 'minecraft', 'icon', 'logo', 'background', 'status']) {
+  for (const k of ['name', 'description', 'version', 'minecraft', 'icon', 'logo', 'background', 'status', 'discordAppId']) {
     if (typeof clean[k] === 'string') clean[k] = clean[k].trim();
   }
   for (const k of PACK_KEYS) if (!isEmpty(clean[k]) && !(k === 'changelog' && !clean[k].length)) out[k] = clean[k];
@@ -186,6 +186,9 @@ function validate(data) {
     }
     for (const k of ['icon', 'logo', 'background']) {
       if (p[k] && !/^https:\/\//.test(p[k])) errors.push({ pack: i, field: k, message: `${label}: la imagen tiene que ser una URL https.` });
+    }
+    if (p.discordAppId && !/^\d{17,20}$/.test(p.discordAppId)) {
+      errors.push({ pack: i, field: 'discordAppId', message: `${label}: el ID de la aplicación de Discord tiene que ser solo números (17 a 20 cifras).` });
     }
     for (const m of p.mods || []) {
       if (!m.url || !(m.sha1 || m.sha256)) errors.push({ pack: i, field: 'mods', message: `${label}: el mod "${m.name || m.file}" no tiene URL o hash.` });

@@ -3,5 +3,9 @@
   "packsUrl": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/packs.json",
   "localPacksFile": "packs/packs.json",
   "discordUrl": "https://discord.gg/TU_INVITACION",
-  "accentColor": "#ffffff"
+  "accentColor": "#ffffff",
+  "discord": {
+    "clientId": "1578905467684393182",
+    "image": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/build/icon.png"
+  }
 }

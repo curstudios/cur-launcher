@@ -28,12 +28,28 @@ Cada vez que subes un cambio de ese archivo a la rama `main`, los jugadores lo v
   "packsUrl": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/packs.json",
   "localPacksFile": "packs/packs.json",
   "discordUrl": "https://discord.gg/TU_INVITACION",
-  "accentColor": "#ffffff"
+  "accentColor": "#ffffff",
+  "discord": {
+    "clientId": "",
+    "image": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/build/icon.png"
+  }
 }
 ```
 `accentColor` es el color principal de la interfaz. El ícono de la app está en `build/icon.png` (512×512) y la marca pequeña de la barra de título en `src/renderer/logo.png`; ambos salen del logo original `build/logo-source.jpg`.
 
-### c) Actualizaciones automáticas
+### c) Discord Rich Presence
+Si el jugador tiene Discord de escritorio abierto, su perfil muestra:
+- En el launcher: **Jugando a CUR Studios Launcher**, con el logo.
+- Dentro de un pack: **Jugando a <nombre del pack>**, con el ícono cuadrado del pack y el tiempo jugado.
+
+Discord siempre muestra «Jugando a» con el **nombre de la aplicación de Discord**, así que hace falta una aplicación por nombre:
+1. En https://discord.com/developers/applications pulsa **New Application** y ponle el nombre exacto (`CUR Studios Launcher`, `KintsugiLand Rebirth`…).
+2. Copia el **Application ID** (no es secreto).
+3. El del launcher va en `launcher.config.json` → `discord.clientId` (requiere publicar una versión del launcher). El de cada pack va en el panel de admin → **Discord** (se publica con el pack, sin versión nueva).
+
+Un pack sin aplicación propia muestra «Jugando a CUR Studios Launcher» con el nombre del pack debajo. Las imágenes salen de las URLs (`discord.image` y el ícono de cada pack): no hace falta subirlas a Discord. El jugador puede desactivarlo en **Ajustes**.
+
+### d) Actualizaciones automáticas
 En `package.json`, `build.publish` ya apunta a `curstudios/cur-launcher`. Los instaladores se publican en los Releases de este repo.
 
 El launcher busca una versión nueva al abrirse y cada 30 minutos mientras está abierto, y la descarga solo. Cuando está lista:
@@ -124,6 +140,7 @@ Necesita Git instalado y una sesión con permiso para subir a `curstudios/cur-la
 | `icon`, `background` | Imágenes (URLs `https://`). |
 | `logo` | PNG con fondo transparente que reemplaza el nombre en grande sobre el fondo. Si no carga, se muestra el nombre. |
 | `files` | Archivos extra, como configs: `{ "path": "config/x.json", "url": "...", "sha1": "..." }`. Se instalan una sola vez. Con `"overwrite": true` se reemplazan siempre. |
+| `discordAppId` | Application ID de Discord para mostrar «Jugando a <nombre del pack>» (ver 1.c). |
 | `allowUserMods` | `true` permite que el jugador agregue sus propios mods (por defecto se borran). |
 
 ### Agregar mods desde la línea de comandos

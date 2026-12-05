@@ -244,6 +244,7 @@ function renderEditor() {
     $('f-memory').value = String(p.memory.recommended);
   }
   $('f-address').value = p.server?.address || '';
+  $('f-discord').value = p.discordAppId || '';
   $('f-allow-user-mods').checked = !!p.allowUserMods;
   $('mod-search').value = '';
   $('search-results').classList.add('hidden');
@@ -279,6 +280,7 @@ function bindInputs() {
     p.loader = p.loader || { type: 'vanilla' };
     setField(p.loader, 'version', v.trim());
   });
+  text('f-discord', (p, v) => setField(p, 'discordAppId', v.replace(/\s/g, '')));
   text('f-address', (p, v) => {
     if (v.trim()) p.server = { ...(p.server || {}), address: v };
     else delete p.server;
@@ -677,7 +679,7 @@ function showErrors(errors) {
 }
 
 function focusField(field) {
-  const map = { id: 'f-id', name: 'f-name', minecraft: 'f-minecraft', loaderVersion: 'f-loader-version', memory: 'f-memory', mods: 'mod-search' };
+  const map = { discordAppId: 'f-discord', id: 'f-id', name: 'f-name', minecraft: 'f-minecraft', loaderVersion: 'f-loader-version', memory: 'f-memory', mods: 'mod-search' };
   const node = $(map[field]);
   if (node) { node.scrollIntoView({ block: 'center' }); node.focus(); }
 }
@@ -829,6 +831,7 @@ function bindActions() {
     changed();
   });
 
+  $('btn-discord-dev').addEventListener('click', () => api.openExternal('https://discord.com/developers/applications'));
   $('btn-icon').addEventListener('click', () => pickImage('icon'));
   $('btn-bg').addEventListener('click', () => pickImage('background'));
   $('btn-icon-clear').addEventListener('click', () => { delete current().icon; changed(); renderImages(); });

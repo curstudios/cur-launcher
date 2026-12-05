@@ -391,6 +391,7 @@ $('btn-settings').addEventListener('click', () => {
   $('ram').value = s.memoryMb || Math.min(4096, maxMb);
   $('ram-auto').checked = !s.memoryMb;
   $('hide-launch').checked = s.hideOnLaunch;
+  $('discord-presence').checked = s.discordPresence !== false;
   $('app-version').textContent = state.info.version;
   $('version-info').textContent = `RAM del equipo: ${(state.info.totalMemMb / 1024).toFixed(1)} GB`;
   renderUpdate();
@@ -402,7 +403,8 @@ $('ram-auto').addEventListener('change', renderRam);
 $('settings-close').addEventListener('click', async () => {
   state.settings = await api.settings.set({
     memoryMb: $('ram-auto').checked ? null : Number($('ram').value),
-    hideOnLaunch: $('hide-launch').checked
+    hideOnLaunch: $('hide-launch').checked,
+    discordPresence: $('discord-presence').checked
   });
   closeModal('settings');
 });
