@@ -28,10 +28,10 @@ Cada vez que subes un cambio de ese archivo a la rama `main`, los jugadores lo v
   "packsUrl": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/packs.json",
   "localPacksFile": "packs/packs.json",
   "discordUrl": "https://discord.gg/TU_INVITACION",
-  "accentColor": "#3ddc84"
+  "accentColor": "#ffffff"
 }
 ```
-`accentColor` es el color principal de la interfaz. El ícono está en `build/icon.png` (512×512): reemplázalo por el logo de la comunidad.
+`accentColor` es el color principal de la interfaz. El ícono de la app está en `build/icon.png` (512×512) y la marca pequeña de la barra de título en `src/renderer/logo.png`; ambos salen del logo original `build/logo-source.jpg`.
 
 ### c) Actualizaciones automáticas
 En `package.json`, `build.publish` ya apunta a `curstudios/cur-launcher`. Los instaladores se publican en los Releases de este repo.

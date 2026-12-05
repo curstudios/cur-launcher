@@ -8,7 +8,7 @@ Launcher de Minecraft (Electron) para la comunidad de Discord de CUR Studios. El
 - Jugar **no** se conecta directo al server: solo abre el juego. La IP se muestra con un botón Copiar.
 - Hosting en GitHub, repo público `curstudios/cur-launcher`: la lista de packs se lee de `main/packs/packs.json` (raw) y los instaladores se publican en Releases (auto-update con electron-updater).
 - Todo texto visible (interfaz, errores, README) va en **español neutro con "tú"**. Nada de voseo (jugá, podés, tocá, acá). Para botones se dice "pulsa". Las respuestas al usuario también en español neutro.
-- Diseño: grafito neutro, un solo acento (`accentColor`, verde #3ddc84) solo en Jugar y la selección. Cada server tiene un paisaje de bloques dibujado en código (`src/renderer/scene.js`) salvo que el pack defina `background`/`icon`. Con `logo` (PNG transparente) se muestra la imagen en vez del nombre en la cabecera. Animaciones cortas con una sola curva (`cubic-bezier(0.22, 1, 0.36, 1)`), respeta reducir movimiento.
+- Diseño: grafito neutro, un solo acento (`accentColor`, blanco #ffffff) solo en Jugar y la selección. Logo de CUR Studios: fuente en `build/logo-source.jpg`, ícono de la app en `build/icon.png` (512×512) y marca de la barra de título en `src/renderer/logo.png`. Cada server tiene un paisaje de bloques dibujado en código (`src/renderer/scene.js`) salvo que el pack defina `background`/`icon`. Con `logo` (PNG transparente) se muestra la imagen en vez del nombre en la cabecera. Animaciones cortas con una sola curva (`cubic-bezier(0.22, 1, 0.36, 1)`), respeta reducir movimiento.
 
 ## Comandos
 - `npm install`, y si falta el binario de Electron: `node node_modules/electron/install.js`
