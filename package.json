@@ -1,6 +1,6 @@
 {
   "name": "cur-studios-launcher",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Launcher de Minecraft de la comunidad CUR Studios",
   "main": "src/main/main.js",
   "scripts": {
@@ -46,7 +46,8 @@
     "publish": {
       "provider": "github",
       "owner": "curstudios",
-      "repo": "cur-launcher"
+      "repo": "cur-launcher",
+      "releaseType": "release"
     }
   }
 }

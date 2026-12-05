@@ -53,11 +53,11 @@ npm run dist
 
 ### Publicar una versión (con auto-update)
 1. Sube el número en `package.json` → `"version": "1.0.1"`.
-2. Crea un token de GitHub (Settings → Developer settings → Personal access tokens) con permiso `repo` y ejecuta:
+2. Crea un token de GitHub (Settings → Developer settings → Personal access tokens → Tokens (classic)) con permiso `public_repo` y ejecuta:
 ```powershell
 $env:GH_TOKEN = "tu_token"; npm run release
 ```
-3. En GitHub → Releases, publica el borrador que se creó. Los launchers instalados se actualizan solos.
+3. La versión queda publicada en GitHub → Releases. Los launchers instalados se actualizan solos.
 
 El enlace que compartes en Discord es el instalador del último release:
 `https://github.com/curstudios/cur-launcher/releases/latest`
