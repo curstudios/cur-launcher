@@ -30,6 +30,8 @@ contextBridge.exposeInMainWorld('launcher', {
     set: (patch) => ipcRenderer.invoke('settings:set', patch)
   },
   launch: (packId) => ipcRenderer.invoke('game:launch', packId),
+  install: (packId) => ipcRenderer.invoke('game:install', packId),
+  isInstalled: (packId) => ipcRenderer.invoke('pack:installed', packId),
   openInstance: (packId) => ipcRenderer.invoke('instance:open', packId),
   openExternal: (url) => ipcRenderer.invoke('shell:open', url),
   update: {

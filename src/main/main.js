@@ -5,7 +5,7 @@ const { autoUpdater } = require('electron-updater');
 const { AccountStore } = require('./auth');
 const { SkinService } = require('./skins');
 const { loadPacks } = require('./packs');
-const { launchPack } = require('./game');
+const { launchPack, installPack, isInstalled } = require('./game');
 const { DiscordPresence } = require('./discord');
 
 const APP_ROOT = path.join(__dirname, '..', '..');
@@ -21,7 +21,7 @@ const paths = {
 const accounts = new AccountStore(DATA);
 const skins = new SkinService(accounts, DATA);
 const SETTINGS_FILE = path.join(DATA, 'settings.json');
-const DEFAULT_SETTINGS = { memoryMb: null, hideOnLaunch: true, lastPack: null, discordPresence: true };
+const DEFAULT_SETTINGS = { memoryMb: null, hideOnLaunch: true, skipLaunchNotice: false, lastPack: null, discordPresence: true };
 
 let win;
 let packsCache = { packs: [] };
@@ -192,6 +192,7 @@ ipcMain.handle('settings:set', (_e, patch) => {
   const allowed = {};
   if ('memoryMb' in patch) allowed.memoryMb = patch.memoryMb === null ? null : Math.max(1024, Number(patch.memoryMb) | 0);
   if ('hideOnLaunch' in patch) allowed.hideOnLaunch = !!patch.hideOnLaunch;
+  if ('skipLaunchNotice' in patch) allowed.skipLaunchNotice = !!patch.skipLaunchNotice;
   if ('lastPack' in patch) {
     allowed.lastPack = String(patch.lastPack);
     viewingPackId = allowed.lastPack;
@@ -214,6 +215,30 @@ ipcMain.handle('instance:open', async (_e, packId) => {
   const dir = path.join(paths.instances, pack.id);
   await fsp.mkdir(dir, { recursive: true });
   shell.openPath(dir);
+});
+
+ipcMain.handle('pack:installed', async (_e, packId) => {
+  const pack = packsCache.packs.find((p) => p.id === packId);
+  return pack ? isInstalled(paths, pack) : false;
+});
+
+ipcMain.handle('game:install', async (_e, packId) => {
+  if (running) throw new Error('Ya hay una descarga o un juego abierto.');
+  const pack = packsCache.packs.find((p) => p.id === packId);
+  if (!pack) throw new Error('Pack no encontrado.');
+  if (pack.status === 'maintenance') throw new Error('Este pack está en mantenimiento.');
+  running = packId;
+  send('game:state', { state: 'installing', packId });
+  showLauncherPresence({ preparing: pack });
+  let error = null;
+  try {
+    await installPack({ pack, paths, onProgress: (p) => send('game:progress', p) });
+  } catch (err) {
+    error = err.message;
+  }
+  running = null;
+  showLauncherPresence();
+  send('game:state', { state: 'idle', packId, error, installed: !error });
 });
 
 ipcMain.handle('game:launch', async (_e, packId) => {

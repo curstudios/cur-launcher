@@ -27,6 +27,37 @@ const MCLC_STAGES = {
  * @param {(p:object)=>void} opts.onProgress
  * @param {(code:number, log:string)=>void} opts.onExit
  */
+const INSTALLED_MARK = '.cur-installed';
+
+/** Minecraft arranca en español la primera vez: solo si la instancia aún no tiene options.txt (después manda el jugador). */
+async function ensureDefaultLanguage(gameDir) {
+  const file = path.join(gameDir, 'options.txt');
+  try { await fsp.access(file); } catch {
+    await fsp.writeFile(file, 'lang:es_es\n').catch(() => {});
+  }
+}
+
+/** Un pack está instalado cuando ya se descargó Java, el loader y los mods una vez (o ya se jugó). */
+async function isInstalled(paths, pack) {
+  const dir = path.join(paths.instances, pack.id);
+  for (const f of [INSTALLED_MARK, 'launcher-log.txt']) {
+    try { await fsp.access(path.join(dir, f)); return true; } catch { /* siguiente */ }
+  }
+  return false;
+}
+
+/** Descarga Java, el mod loader y los mods del pack sin abrir el juego. */
+async function installPack({ pack, paths, onProgress }) {
+  const gameDir = path.join(paths.instances, pack.id);
+  await fsp.mkdir(gameDir, { recursive: true });
+  await ensureJava(pack.minecraft, paths.runtime, onProgress);
+  await prepareLoader(pack, paths.root, onProgress);
+  await syncInstance(pack, gameDir, onProgress);
+  await ensureServerEntry(gameDir, pack);
+  await ensureDefaultLanguage(gameDir);
+  await fsp.writeFile(path.join(gameDir, INSTALLED_MARK), new Date().toISOString());
+}
+
 async function launchPack({ pack, paths, authorization, memoryMb, onProgress, onStarted, onExit }) {
   const gameDir = path.join(paths.instances, pack.id);
   await fsp.mkdir(gameDir, { recursive: true });
@@ -35,6 +66,7 @@ async function launchPack({ pack, paths, authorization, memoryMb, onProgress, on
   const loaderOpts = await prepareLoader(pack, paths.root, onProgress);
   await syncInstance(pack, gameDir, onProgress);
   await ensureServerEntry(gameDir, pack);
+  await ensureDefaultLanguage(gameDir);
 
   onProgress({ stage: 'Preparando Minecraft…' });
 
@@ -101,4 +133,4 @@ async function launchPack({ pack, paths, authorization, memoryMb, onProgress, on
   return proc;
 }
 
-module.exports = { launchPack };
+module.exports = { launchPack, installPack, isInstalled };

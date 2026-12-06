@@ -8,6 +8,7 @@ const state = {
   account: null,
   settings: null,
   gameState: 'idle',
+  installed: {},
   activePack: null
 };
 
@@ -263,6 +264,7 @@ function renderPack() {
 
   if (changed) playEntrance();
   updatePlayButton();
+  if (state.installed[pack.id] === undefined) refreshInstalled(pack);
 }
 
 /** Muestra el logo del pack en lugar del nombre; si la imagen no carga, vuelve al texto. */
@@ -322,7 +324,9 @@ function updatePlayButton() {
   const busy = state.gameState !== 'idle';
   if (state.gameState === 'preparing') btn.textContent = 'Preparando…';
   else if (state.gameState === 'running') btn.textContent = 'Jugando';
+  else if (state.gameState === 'installing') btn.textContent = 'Descargando…';
   else if (pack?.status === 'maintenance') btn.textContent = 'En mantenimiento';
+  else if (pack && state.installed[pack.id] === false) btn.textContent = 'Descargar';
   else btn.textContent = 'Jugar';
   btn.disabled = busy || !pack || pack.status === 'maintenance';
   for (const item of document.querySelectorAll('.pack-item')) item.classList.toggle('busy', busy);
@@ -340,10 +344,37 @@ async function loadPacks() {
 }
 
 // ---------- juego ----------
-$('btn-play').addEventListener('click', () => {
-  if (!state.selected || state.gameState !== 'idle') return;
+async function refreshInstalled(pack) {
+  if (!pack) return;
+  try { state.installed[pack.id] = await api.isInstalled(pack.id); } catch { state.installed[pack.id] = true; }
+  if (state.selected === pack) updatePlayButton();
+}
+
+function startLaunch() {
   setProgress({ stage: 'Preparando…' });
   api.launch(state.selected.id).catch((e) => showError(cleanIpcError(e)));
+}
+
+$('btn-play').addEventListener('click', () => {
+  const pack = state.selected;
+  if (!pack || state.gameState !== 'idle') return;
+  if (state.installed[pack.id] === false) {
+    setProgress({ stage: 'Descargando…' });
+    api.install(pack.id).catch((e) => showError(cleanIpcError(e)));
+    return;
+  }
+  if (state.settings.hideOnLaunch && !state.settings.skipLaunchNotice) {
+    $('notice-skip').checked = false;
+    openModal('notice-modal');
+    return;
+  }
+  startLaunch();
+});
+$('notice-cancel').addEventListener('click', () => closeModal('notice-modal'));
+$('notice-ok').addEventListener('click', async () => {
+  closeModal('notice-modal');
+  if ($('notice-skip').checked) state.settings = await api.settings.set({ skipLaunchNotice: true });
+  startLaunch();
 });
 
 function setProgress({ stage, current, total }) {
@@ -366,14 +397,15 @@ function setBar(fraction) {
 
 api.onProgress(setProgress);
 
-api.onState(({ state: s, error }) => {
+api.onState(({ state: s, error, installed, packId }) => {
   state.gameState = s;
+  if (installed) state.installed[packId] = true;
   if (s === 'running') {
     $('status').textContent = 'Minecraft está abierto';
     setBar(1);
   } else if (s === 'idle') {
     setBar(0);
-    $('status').textContent = error ? 'No se pudo iniciar el juego' : 'Listo para jugar';
+    $('status').textContent = error ? 'No se pudo completar' : installed ? 'Instalado. Pulsa Jugar' : 'Listo para jugar';
     if (error) showError(error);
   }
   updatePlayButton();

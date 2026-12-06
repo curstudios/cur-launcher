@@ -219,6 +219,19 @@
     </div>
   </div>
 
+  <!-- Aviso antes de abrir el juego -->
+  <div id="notice-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="notice-title">
+    <div class="modal-card">
+      <h3 id="notice-title">Se abrirá Minecraft</h3>
+      <p class="hint">El launcher se ocultará mientras juegas. No es un fallo: cuando cierres Minecraft, el launcher volverá a aparecer solo. La primera vez el juego puede tardar un poco en abrir.</p>
+      <label class="check"><input id="notice-skip" type="checkbox" /> No volver a mostrar este aviso</label>
+      <div class="modal-actions">
+        <button id="notice-cancel" class="btn ghost">Cancelar</button>
+        <button id="notice-ok" class="btn light">Entendido, jugar</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status"></div>
 
   <script src="scene.js"></script>
