@@ -241,8 +241,9 @@ img.hero-layer { image-rendering: auto; }
 
 .details {
   display: grid; grid-template-columns: 1fr 300px; gap: 32px; align-items: start;
-  padding: 8px 32px 24px; max-height: 260px; overflow-y: auto; min-height: 0;
+  padding: 8px 32px 24px; min-height: 0;
 }
+.changelog { max-height: 220px; overflow-y: auto; min-width: 0; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
 .section-title { display: block; font-size: 12px; line-height: 16px; color: var(--text-3); margin-bottom: 8px; }
 .section-head .section-title { margin-bottom: 0; }
@@ -257,10 +258,9 @@ img.hero-layer { image-rendering: auto; }
 .changelog-entry li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 4px; height: 4px; background: var(--text-3); }
 
 .side-col { display: grid; gap: 12px; align-content: start; min-width: 0; }
-.mods { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
+.mods { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
 .mods > summary { list-style: none; cursor: pointer; padding: 12px 0; margin: 0; user-select: none; }
 .mods > summary::-webkit-details-marker { display: none; }
-.mods[open] > summary { border-bottom: 1px solid var(--line); }
 .mods .count { display: inline-flex; align-items: center; gap: 10px; }
 .chev {
   width: 7px; height: 7px; margin-top: -3px;
@@ -269,8 +269,15 @@ img.hero-layer { image-rendering: auto; }
 }
 .mods[open] .chev { transform: rotate(-135deg); margin-top: 3px; }
 .mods > summary:hover .count, .mods > summary:focus-visible .count { color: var(--text); }
-.mods[open] .modlist { padding-bottom: 4px; }
 .modlist { list-style: none; margin: 0; padding: 0; }
+/* La lista se abre como ventana flotante hacia arriba y a la izquierda: no mueve ni desplaza el resto de la pantalla. */
+.mods > .modlist {
+  position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 20;
+  width: max(100%, 380px); max-height: min(340px, 55vh); overflow-y: auto;
+  padding: 4px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  animation: rise-sm var(--menu) var(--ease) both;
+}
 .modlist li { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 32px; font-size: 13px; }
 .modlist li + li { border-top: 1px solid var(--line); }
 .mod-kind { flex-shrink: 0; font-size: 11px; color: var(--text-3); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; line-height: 16px; }

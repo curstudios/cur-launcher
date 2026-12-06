@@ -516,6 +516,19 @@ $('btn-update-check').addEventListener('click', async () => {
   onUpdateState(await api.update.check());
 });
 
+// ---------- listas desplegables (mods, shaders y texturas) ----------
+const dropdowns = () => [...document.querySelectorAll('details.mods')];
+for (const d of dropdowns()) {
+  // Solo una abierta a la vez.
+  d.addEventListener('toggle', () => { if (d.open) for (const o of dropdowns()) if (o !== d) o.open = false; });
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('details.mods')) for (const d of dropdowns()) d.open = false;
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') for (const d of dropdowns()) d.open = false;
+});
+
 // ---------- inicio ----------
 (async function init() {
   state.info = await api.info();
