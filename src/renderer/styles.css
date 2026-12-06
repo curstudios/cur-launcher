@@ -256,6 +256,7 @@ img.hero-layer { image-rendering: auto; }
 .changelog-entry li { position: relative; padding-left: 16px; }
 .changelog-entry li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 4px; height: 4px; background: var(--text-3); }
 
+.side-col { display: grid; gap: 12px; align-content: start; min-width: 0; }
 .mods { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
 .mods > summary { list-style: none; cursor: pointer; padding: 12px 0; margin: 0; user-select: none; }
 .mods > summary::-webkit-details-marker { display: none; }
@@ -272,6 +273,8 @@ img.hero-layer { image-rendering: auto; }
 .modlist { list-style: none; margin: 0; padding: 0; }
 .modlist li { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 32px; font-size: 13px; }
 .modlist li + li { border-top: 1px solid var(--line); }
+.mod-kind { flex-shrink: 0; font-size: 11px; color: var(--text-3); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; line-height: 16px; }
+.modlist .mod-name { flex: 1; min-width: 0; }
 .mod-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mod-ver { font-family: var(--mono); font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }
 .empty { color: var(--text-3); font-size: 13px; margin: 0; }

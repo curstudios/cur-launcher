@@ -238,6 +238,23 @@ function renderPack() {
   // Mods
   $('modlist-wrap').classList.toggle('hidden', !mods.length);
   if (changed) $('modlist-wrap').open = false;
+
+  // Shaders y texturas que trae el pack (archivos extra en shaderpacks/ y resourcepacks/)
+  const extras = (pack.files || [])
+    .map((f) => {
+      const path = String(f.path || '').replace(/\\/g, '/');
+      const kind = path.startsWith('shaderpacks/') ? 'Shader' : path.startsWith('resourcepacks/') ? 'Texturas' : null;
+      return kind ? { kind, name: f.name || path.split('/').pop().replace(/\.zip$/i, ''), version: f.version || '' } : null;
+    })
+    .filter(Boolean);
+  $('extras-wrap').classList.toggle('hidden', !extras.length);
+  $('extras-count').textContent = String(extras.length);
+  $('extralist').replaceChildren(...extras.map((x) => el('li', {},
+    el('span', { class: 'mod-name', text: x.name }),
+    el('span', { class: 'mod-kind', text: x.kind }),
+    x.version ? el('span', { class: 'mod-ver', text: x.version, title: x.version }) : null
+  )));
+  if (changed) $('extras-wrap').open = false;
   $('mod-count').textContent = String(mods.length);
   $('modlist').replaceChildren(...mods.map((m) => el('li', {},
     el('span', { class: 'mod-name', text: m.name || m.file || 'Mod' }),
