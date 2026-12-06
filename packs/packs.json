@@ -12,7 +12,7 @@
         "version": "0.20.1"
       },
       "server": {
-        "address": "play.tuserver.com"
+        "address": "kintsugilandrebirth.glhf.team"
       },
       "memory": {
         "recommended": 4096
