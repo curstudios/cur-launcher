@@ -141,7 +141,7 @@ Necesita Git instalado y una sesión con permiso para subir a `curstudios/cur-la
 | `id` | Identificador único, sin espacios. **No lo cambies** una vez publicado (es el nombre de la carpeta del pack). |
 | `status` | `"new"` muestra el cartel **NUEVO**; `"maintenance"` bloquea el botón JUGAR; sin valor = normal. |
 | `loader` | `{ "type": "vanilla" }`, `{ "type": "fabric" }` (usa el último estable, o fíjalo con `"version"`) o `{ "type": "forge", "version": "47.3.0" }` (obligatorio). |
-| `server.address` | Se muestra con un botón **Copiar**. |
+| `server.address` | Se muestra con un botón **Copiar** y el launcher la agrega sola a la lista de Multijugador de la instancia, la primera vez para cada IP (si el jugador la borra no vuelve; si cambias la IP, reemplaza la anterior). |
 | `memory.recommended` | RAM en MB que se usa si el jugador deja la RAM en "Automático". |
 | `icon`, `background` | Imágenes (URLs `https://`). |
 | `logo` | PNG con fondo transparente que reemplaza el nombre en grande sobre el fondo. Si no carga, se muestra el nombre. |

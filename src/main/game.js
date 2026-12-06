@@ -5,6 +5,7 @@ const path = require('path');
 const { Client } = require('minecraft-launcher-core');
 const { ensureJava } = require('./java');
 const { prepareLoader, syncInstance } = require('./packs');
+const { ensureServerEntry } = require('./servers');
 
 const MCLC_STAGES = {
   assets: 'Descargando recursos del juego…',
@@ -33,6 +34,7 @@ async function launchPack({ pack, paths, authorization, memoryMb, onProgress, on
   const javaPath = await ensureJava(pack.minecraft, paths.runtime, onProgress);
   const loaderOpts = await prepareLoader(pack, paths.root, onProgress);
   await syncInstance(pack, gameDir, onProgress);
+  await ensureServerEntry(gameDir, pack);
 
   onProgress({ stage: 'Preparando Minecraft…' });
 
