@@ -313,9 +313,9 @@
         },
         {
           "name": "KintsugiLand HUD",
-          "file": "kintsugiland-hud-1.0.2.jar",
-          "url": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/mods/kintsugiland-hud-1.0.2.jar",
-          "sha1": "ff56493036e5928482c18ad9c94b9a8b6ab5651d"
+          "file": "kintsugiland-hud-1.0.3.jar",
+          "url": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/mods/kintsugiland-hud-1.0.3.jar",
+          "sha1": "b925a848d192799fbb63bf9a7a16e940bd7bece2"
         },
         {
           "name": "Lootr",
