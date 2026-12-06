@@ -5,3 +5,5 @@ dist/
 tools/hud-mod/build/
 tools/hud-mod/.gradle/
 tools/hud-mod/run/
+
+server-kit/
