@@ -264,6 +264,14 @@
           "sha1": "40da6da25ec45c4d88447733255e4281b6f22fef"
         },
         {
+          "name": "Iris Shaders",
+          "modrinth": "iris",
+          "version": "1.8.14-beta.1+1.21.1-fabric",
+          "file": "iris-fabric-1.8.14-beta.1+mc1.21.1.jar",
+          "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/bAo1Qhte/iris-fabric-1.8.14-beta.1%2Bmc1.21.1.jar",
+          "sha1": "6776c0340845887477bfa463acc736ce7fcb6de5"
+        },
+        {
           "name": "Jade 🔍",
           "modrinth": "jade",
           "version": "15.10.6+fabric",
@@ -612,6 +620,35 @@
           "file": "zoomify-2.15.2+1.21.1.jar",
           "url": "https://cdn.modrinth.com/data/w7ThoJFB/versions/6jrMC48Z/zoomify-2.15.2%2B1.21.1.jar",
           "sha1": "9ec9c47e1d3465ea0cbd595b6d9d12227239c9a6"
+        }
+      ],
+      "files": [
+        {
+          "path": "shaderpacks/ComplementaryReimagined_r5.10.1.zip",
+          "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
+          "sha1": "7fc947d1e7032616e39d6adf8a7c5e6fc171b807",
+          "name": "Complementary Reimagined",
+          "modrinth": "complementary-reimagined",
+          "version": "r5.10.1",
+          "kind": "shader"
+        },
+        {
+          "path": "shaderpacks/BSL_v10.1.8.zip",
+          "url": "https://cdn.modrinth.com/data/Q1vvjJYV/versions/Y68yiql9/BSL_v10.1.8.zip",
+          "sha1": "e89818c8827d0131c102fb480c3c3446624db0df",
+          "name": "BSL Shaders",
+          "modrinth": "bsl-shaders",
+          "version": "10.1.8",
+          "kind": "shader"
+        },
+        {
+          "path": "shaderpacks/MakeUp-UltraFast-9.6b.zip",
+          "url": "https://cdn.modrinth.com/data/izsIPI7a/versions/lmC9ppNR/MakeUp-UltraFast-9.6b.zip",
+          "sha1": "a9c8a6e6282baa102002a59a848430346ea81996",
+          "name": "MakeUp - Ultra Fast",
+          "modrinth": "makeup-ultra-fast-shaders",
+          "version": "9.6b",
+          "kind": "shader"
         }
       ]
     }
