@@ -446,6 +446,14 @@
           "sha1": "003c114c85ca88ef3362e018deb6aca0c682d6a1"
         },
         {
+          "name": "Sound Physics Remastered",
+          "modrinth": "sound-physics-remastered",
+          "version": "fabric-1.21.1-1.5.2",
+          "file": "sound-physics-remastered-fabric-1.21.1-1.5.2.jar",
+          "url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/BYhL3BDk/sound-physics-remastered-fabric-1.21.1-1.5.2.jar",
+          "sha1": "3b80027d2ed279b26b2d300b9545fe5b1c40ff60"
+        },
+        {
           "name": "SuperMartijn642's Config Lib",
           "modrinth": "supermartijn642s-config-lib",
           "version": "1.1.8-fabric-mc1.21",
