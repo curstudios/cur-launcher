@@ -23,6 +23,14 @@
       "discordAppId": "1578905645841776730",
       "changelog": [
         {
+          "title": "Agregados mods extras.",
+          "date": "2026-12-06",
+          "notes": [
+            "Se agregó el Dynamic Lights para que no sea necesario usar shaders.",
+            "Proximamente se agregará sistema de hermandades o clanes."
+          ]
+        },
+        {
           "title": "Abre KintsugiLand: Rebirth!",
           "date": "2026-12-06",
           "notes": [
@@ -158,6 +166,14 @@
           "file": "Craftify-1.21-1.16.0-fabric.jar",
           "url": "https://cdn.modrinth.com/data/nrJ2NpD0/versions/tFOP1yXt/Craftify-1.21-1.16.0-fabric.jar",
           "sha1": "ff9f7ac868af2e52b0771f2171bb0fc789fc9880"
+        },
+        {
+          "name": "Dynamic Lights",
+          "modrinth": "dynamic-torches",
+          "version": "5.3+mod",
+          "file": "dynamic-torches-5.3.jar",
+          "url": "https://cdn.modrinth.com/data/AK1n0IqM/versions/cSPhVkWI/dynamic-torches-5.3.jar",
+          "sha1": "fe18071f91537676890007115cba9320ac9c22bb"
         },
         {
           "name": "Explorer's Compass",
