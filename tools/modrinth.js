@@ -106,4 +106,58 @@ function upsert(pack, entry) {
   pack.mods.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-module.exports = { getJson, resolveModrinth, resolveWithDeps, search, entryFromUrl, upsert, UA };
+// ---------- shaders y texturas (van en packs/<id>/files, no en mods) ----------
+const EXTRA_KINDS = {
+  shader: { dir: 'shaderpacks', label: 'shader' },
+  resourcepack: { dir: 'resourcepacks', label: 'texturas' }
+};
+
+function extraKind(kind) {
+  if (!EXTRA_KINDS[kind]) throw new Error(`Tipo desconocido: ${kind}`);
+  return EXTRA_KINDS[kind];
+}
+
+/** Busca shaders o texturas en Modrinth para la versión de Minecraft del pack. */
+async function searchExtras(query, pack, kind, limit = 20) {
+  extraKind(kind);
+  const facets = [[`project_type:${kind}`], [`versions:${pack.minecraft}`]];
+  const params = new URLSearchParams({ query, facets: JSON.stringify(facets), limit: String(limit), index: 'relevance' });
+  const data = await getJson(`${API}/search?${params}`);
+  return data.hits.map((h) => ({
+    slug: h.slug, title: h.title, description: h.description, author: h.author,
+    downloads: h.downloads, icon: h.icon_url || null
+  }));
+}
+
+/** Arma la entrada de `files` para un shader o paquete de texturas de Modrinth. */
+async function resolveExtra(slug, pack, kind) {
+  const { dir } = extraKind(kind);
+  const project = await getJson(`${API}/project/${encodeURIComponent(slug)}`);
+  if (project.project_type !== kind) throw new Error(`"${project.title}" no es un paquete de ${EXTRA_KINDS[kind].label}.`);
+  const params = new URLSearchParams({ game_versions: JSON.stringify([pack.minecraft]) });
+  let versions = await getJson(`${API}/project/${project.id}/version?${params}`);
+  // Los shaders casi nunca dependen de la versión de Minecraft: si no hay una marcada, se usa la última.
+  if (!versions.length && kind === 'shader') versions = await getJson(`${API}/project/${project.id}/version`);
+  const version = versions.find((v) => v.version_type === 'release') || versions[0];
+  if (!version) throw new Error(`"${project.title}" no tiene versión para Minecraft ${pack.minecraft}.`);
+  const file = version.files.find((f) => f.primary) || version.files[0];
+  if (!/\.zip$/i.test(file.filename)) throw new Error(`"${file.filename}" no es un .zip.`);
+  return {
+    path: `${dir}/${file.filename}`,
+    url: file.url,
+    sha1: file.hashes.sha1,
+    name: project.title,
+    modrinth: project.slug,
+    version: version.version_number,
+    kind
+  };
+}
+
+/** Agrega o reemplaza un shader/textura en `files` (misma carpeta y mismo proyecto de Modrinth). */
+function upsertFile(pack, entry) {
+  pack.files = pack.files || [];
+  const i = pack.files.findIndex((f) => f.path === entry.path || (entry.modrinth && f.modrinth === entry.modrinth && f.kind === entry.kind));
+  if (i >= 0) pack.files[i] = entry; else pack.files.push(entry);
+}
+
+module.exports = { getJson, resolveModrinth, resolveWithDeps, search, entryFromUrl, upsert, searchExtras, resolveExtra, upsertFile, UA };

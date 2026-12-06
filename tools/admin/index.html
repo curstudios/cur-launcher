@@ -242,6 +242,25 @@
           </div>
         </section>
 
+        <!-- Shaders y texturas -->
+        <section id="extras-card" class="card">
+          <div class="card-head">
+            <h2 class="card-title">Shaders y texturas <span id="extra-count" class="count"></span></h2>
+          </div>
+          <div id="extra-kind" class="segmented" role="radiogroup" aria-label="Tipo">
+            <button type="button" role="radio" data-value="shader" aria-checked="true">Shaders</button>
+            <button type="button" role="radio" data-value="resourcepack" aria-checked="false">Texturas</button>
+          </div>
+          <div id="extra-warn" class="warn-box hidden"></div>
+          <div class="search extra-search">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <input id="extra-search" type="text" placeholder="Busca en Modrinth: complementary, bsl, faithful…" spellcheck="false" />
+          </div>
+          <div id="extra-results" class="results hidden"></div>
+          <ul id="extra-list" class="mod-edit-list"></ul>
+          <p id="extra-hint" class="fld-hint flush"></p>
+        </section>
+
         <!-- Novedades -->
         <section class="card">
           <div class="card-head">

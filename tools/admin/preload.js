@@ -30,6 +30,10 @@ contextBridge.exposeInMainWorld('admin', {
     fromUrl: call('mods:url'),
     update: call('mods:update')
   },
+  extras: {
+    search: call('extras:search'),
+    resolve: call('extras:resolve')
+  },
   openExternal: call('shell:open'),
   openFolder: call('shell:folder')
 });

@@ -254,6 +254,9 @@ function renderEditor() {
   renderLoaderVersion();
   renderImages();
   renderMods();
+  $('extra-search').value = '';
+  $('extra-results').classList.add('hidden');
+  renderExtras();
   renderChangelog();
 }
 
@@ -457,6 +460,8 @@ function renderMods() {
     );
   }
 
+  renderExtras();
+
   const list = $('mod-list');
   if (!mods.length) {
     list.replaceChildren(el('li', { class: 'empty-row', text: 'Todavía no hay mods. Búscalos arriba.' }));
@@ -477,6 +482,139 @@ function renderMods() {
       onclick: () => { p.mods = p.mods.filter((x) => x !== m); renderMods(); refreshResultsState(); changed(); }
     }, icon('x'))
   )));
+}
+
+// ---------- shaders y texturas ----------
+const EXTRA_DIRS = { shader: 'shaderpacks/', resourcepack: 'resourcepacks/' };
+const EXTRA_TEXT = {
+  shader: { nombre: 'shaders', vacio: 'Todavía no hay shaders.', hint: 'Se copian a la carpeta shaderpacks una sola vez. Los jugadores los activan en Ajustes de vídeo → Shader Packs (necesitan Iris en Fabric).' },
+  resourcepack: { nombre: 'texturas', vacio: 'Todavía no hay paquetes de texturas.', hint: 'Se copian a la carpeta resourcepacks una sola vez. Los jugadores los activan en Opciones → Paquetes de recursos.' }
+};
+let extraKindNow = 'shader';
+
+const extraFiles = (p, kind) => (p.files || []).filter((f) => typeof f.path === 'string' && f.path.startsWith(EXTRA_DIRS[kind]));
+const allExtraFiles = (p) => [...extraFiles(p, 'shader'), ...extraFiles(p, 'resourcepack')];
+
+function renderExtras() {
+  const p = current();
+  const kind = extraKindNow;
+  const items = extraFiles(p, kind);
+  setSegmented('extra-kind', kind);
+  $('extra-count').textContent = String(allExtraFiles(p).length || '');
+  $('extra-hint').textContent = EXTRA_TEXT[kind].hint;
+  $('extra-search').placeholder = kind === 'shader' ? 'Busca shaders en Modrinth: complementary, bsl, photon…' : 'Busca texturas en Modrinth: faithful, bare bones, fresh animations…';
+
+  // Los shaders necesitan Iris (Fabric). Se avisa si el pack tiene shaders y no lo lleva.
+  const warn = $('extra-warn');
+  const needsIris = p.loader?.type === 'fabric' && extraFiles(p, 'shader').length && !(p.mods || []).some((m) => m.modrinth === 'iris');
+  warn.classList.toggle('hidden', !needsIris);
+  if (needsIris) {
+    warn.replaceChildren(
+      el('span', { text: 'Este pack tiene shaders pero no lleva Iris, que es el mod que los carga.' }),
+      el('button', { class: 'btn ghost small', text: 'Agregar Iris', onclick: addIris })
+    );
+  }
+
+  const list = $('extra-list');
+  if (!items.length) {
+    list.replaceChildren(el('li', { class: 'empty-row', text: EXTRA_TEXT[kind].vacio + ' Búscalos arriba.' }));
+    return;
+  }
+  list.replaceChildren(...items.map((f) => el('li', {},
+    el('div', { class: 'mod-main' },
+      el('span', { class: 'mod-name', text: f.name || f.path.slice(EXTRA_DIRS[kind].length) }),
+      el('span', { class: 'mod-src', text: f.modrinth ? 'Modrinth' : 'Manual' })
+    ),
+    el('span', { class: 'mod-ver', text: f.version || f.path.slice(EXTRA_DIRS[kind].length), title: f.path }),
+    f.modrinth ? el('button', {
+      class: 'mini-btn', title: 'Ver en Modrinth', 'aria-label': `Ver ${f.name} en Modrinth`,
+      onclick: () => api.openExternal(`https://modrinth.com/${kind}/${encodeURIComponent(f.modrinth)}`)
+    }, icon('link')) : el('span', { class: 'mini-spacer' }),
+    el('button', {
+      class: 'mini-btn', title: 'Quitar', 'aria-label': `Quitar ${f.name || f.path}`,
+      onclick: () => { p.files = p.files.filter((x) => x !== f); renderExtras(); refreshExtraResults(); changed(); }
+    }, icon('x'))
+  )));
+}
+
+async function addIris() {
+  const p = current();
+  try {
+    const results = await api.mods.resolve(['iris'], packQuery(p));
+    for (const { entry } of results) upsertMod(p, entry);
+    toast('Agregado Iris Shaders');
+    renderMods(); renderExtras(); changed();
+  } catch (e) { toast(e.message, true); }
+}
+
+let extraSeq = 0;
+const runExtraSearch = debounce(async () => {
+  const p = current();
+  const kind = extraKindNow;
+  const q = $('extra-search').value.trim();
+  const box = $('extra-results');
+  const seq = ++extraSeq;
+  if (!q) { box.classList.add('hidden'); return; }
+  if (!p.minecraft) { box.replaceChildren(el('p', { class: 'empty', text: 'Pon la versión de Minecraft antes de buscar.' })); box.classList.remove('hidden'); return; }
+  box.classList.remove('hidden');
+  box.replaceChildren(el('p', { class: 'empty', text: 'Buscando…' }));
+  try {
+    const hits = await api.extras.search(q, { minecraft: p.minecraft }, kind);
+    if (seq !== extraSeq) return;
+    if (!hits.length) { box.replaceChildren(el('p', { class: 'empty', text: `Nada para "${q}" en Minecraft ${p.minecraft}.` })); return; }
+    box.replaceChildren(...hits.map((h) => extraRow(h)));
+    refreshExtraResults();
+  } catch (e) {
+    if (seq === extraSeq) box.replaceChildren(el('p', { class: 'error-text', text: `No se pudo buscar: ${e.message}` }));
+  }
+}, 350);
+
+function extraRow(h) {
+  const btn = el('button', { class: 'btn ghost small add-extra', 'data-slug': h.slug }, icon('plus'), el('span', { text: 'Agregar' }));
+  btn.addEventListener('click', () => addExtra(h, btn));
+  return el('div', { class: 'result' },
+    h.icon ? el('img', { class: 'result-icon', src: h.icon, alt: '' }) : el('div', { class: 'result-icon' }),
+    el('div', { class: 'result-meta' },
+      el('div', { class: 'result-title' },
+        el('span', { text: h.title }),
+        el('span', { class: 'result-by', text: `de ${h.author} · ${formatCount(h.downloads)} descargas` })
+      ),
+      el('div', { class: 'result-desc', text: h.description })
+    ),
+    btn
+  );
+}
+
+function refreshExtraResults() {
+  const have = new Set(extraFiles(current(), extraKindNow).map((f) => f.modrinth));
+  for (const btn of document.querySelectorAll('.add-extra')) {
+    if (btn.classList.contains('working')) continue;
+    const added = have.has(btn.dataset.slug);
+    btn.disabled = added;
+    btn.replaceChildren(icon(added ? 'check' : 'plus'), el('span', { text: added ? 'Agregado' : 'Agregar' }));
+  }
+}
+
+async function addExtra(hit, btn) {
+  const p = current();
+  const kind = extraKindNow;
+  btn.disabled = true;
+  btn.classList.add('working');
+  btn.replaceChildren(el('span', { text: 'Agregando…' }));
+  try {
+    const entry = await api.extras.resolve(hit.slug, { minecraft: p.minecraft }, kind);
+    p.files = p.files || [];
+    const i = p.files.findIndex((f) => f.path === entry.path || (f.modrinth === entry.modrinth && f.kind === entry.kind));
+    if (i >= 0) p.files[i] = entry; else p.files.push(entry);
+    toast(`Agregado ${hit.title}`);
+    renderExtras();
+    changed();
+  } catch (e) {
+    toast(e.message, true);
+  } finally {
+    btn.classList.remove('working');
+    refreshExtraResults();
+  }
 }
 
 function upsertMod(pack, entry) {
@@ -854,6 +992,16 @@ function bindActions() {
   $('btn-logo').addEventListener('click', () => pickImage('logo'));
   $('btn-logo-clear').addEventListener('click', () => { delete current().logo; changed(); renderImages(); });
 
+  $('extra-search').addEventListener('input', runExtraSearch);
+  $('extra-search').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.value = ''; runExtraSearch(); } });
+  $('extra-kind').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    extraKindNow = b.dataset.value;
+    $('extra-search').value = '';
+    $('extra-results').classList.add('hidden');
+    renderExtras();
+  });
   $('mod-search').addEventListener('input', runSearch);
   $('mod-search').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.value = ''; runSearch(); } });
   $('btn-mods-update').addEventListener('click', updateAllMods);

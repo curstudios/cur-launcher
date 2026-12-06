@@ -327,6 +327,8 @@ handle('versions:minecraft', () => minecraftVersions());
 handle('versions:loader', (type, mc) => loaderVersions(type, mc));
 handle('mods:search', (query, pack) => modrinth.search(query, pack));
 handle('mods:resolve', (slugs, pack) => modrinth.resolveWithDeps(slugs, pack));
+handle('extras:search', (query, pack, kind) => modrinth.searchExtras(query, pack, kind));
+handle('extras:resolve', (slug, pack, kind) => modrinth.resolveExtra(slug, pack, kind));
 handle('mods:url', (url, name) => modrinth.entryFromUrl(url, name).then((r) => r.entry));
 handle('mods:update', async (pack) => {
   const mods = [];

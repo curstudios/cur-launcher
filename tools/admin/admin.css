@@ -187,3 +187,6 @@ img.logo-backdrop { image-rendering: auto; }
 .toast.error { border-color: color-mix(in srgb, var(--danger) 50%, transparent); }
 .loading-inner { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 480px; text-align: center; }
 #publish-error { white-space: pre-line; user-select: text; }
+
+.extra-search { margin-top: 12px; }
+#extra-warn { margin-top: 12px; }

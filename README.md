@@ -146,6 +146,8 @@ Necesita Git instalado y una sesión con permiso para subir a `curstudios/cur-la
 | `icon`, `background` | Imágenes (URLs `https://`). |
 | `logo` | PNG con fondo transparente que reemplaza el nombre en grande sobre el fondo. Si no carga, se muestra el nombre. |
 | `files` | Archivos extra, como configs: `{ "path": "config/x.json", "url": "...", "sha1": "..." }`. Se instalan una sola vez. Con `"overwrite": true` se reemplazan siempre. |
+
+El panel de admin tiene la sección **Shaders y texturas**: busca en Modrinth, agrega o quita paquetes y los guarda en `files` como `shaderpacks/<archivo>.zip` o `resourcepacks/<archivo>.zip` (con `name`, `modrinth`, `version` y `kind` solo para mostrarlos en el panel). Los shaders necesitan Iris en Fabric; el panel avisa si falta y lo agrega con un botón. Los jugadores los activan ellos en el juego.
 | `discordAppId` | Application ID de Discord para mostrar «Jugando a <nombre del pack>» (ver 1.c). |
 | `discordText` | Segunda línea en Discord mientras se juega el pack (2 a 128 caracteres). Sin ella se muestra la cantidad de mods. |
 | `allowUserMods` | `true` permite que el jugador agregue sus propios mods (por defecto se borran). |
