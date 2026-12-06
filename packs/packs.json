@@ -21,7 +21,6 @@
       "logo": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/images/kintsugiland_rebirth-logo-d8a06cee.png",
       "background": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/images/kintsugiland_rebirth-background-7ef7f8aa.png",
       "discordAppId": "1578905645841776730",
-      "allowUserMods": true,
       "changelog": [
         {
           "title": "Abre KintsugiLand: Rebirth!",
@@ -303,6 +302,12 @@
           "file": "just_poker-fabric-1.21.1-1.3.1.jar",
           "url": "https://cdn.modrinth.com/data/LJxszJoe/versions/6k9guXn4/just_poker-fabric-1.21.1-1.3.1.jar",
           "sha1": "6cf136eea952d65d01d562d619a438bd82b8588b"
+        },
+        {
+          "name": "KintsugiLand HUD",
+          "file": "kintsugiland-hud-1.0.2.jar",
+          "url": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/mods/kintsugiland-hud-1.0.2.jar",
+          "sha1": "ff56493036e5928482c18ad9c94b9a8b6ab5651d"
         },
         {
           "name": "Lootr",
