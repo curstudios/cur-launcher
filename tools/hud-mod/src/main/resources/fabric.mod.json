@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "kintsugiland_hud",
+  "version": "${version}",
+  "name": "KintsugiLand HUD",
+  "description": "Panel con jugadores conectados, hora, evento y avisos para KintsugiLand Rebirth.",
+  "authors": ["CUR Studios"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["cur.kintsugi.hud.HudServer"],
+    "client": ["cur.kintsugi.hud.KintsugiHud"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "fabric-api": "*"
+  }
+}

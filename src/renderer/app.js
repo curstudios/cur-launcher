@@ -237,6 +237,7 @@ function renderPack() {
 
   // Mods
   $('modlist-wrap').classList.toggle('hidden', !mods.length);
+  if (changed) $('modlist-wrap').open = false;
   $('mod-count').textContent = String(mods.length);
   $('modlist').replaceChildren(...mods.map((m) => el('li', {},
     el('span', { class: 'mod-name', text: m.name || m.file || 'Mod' }),

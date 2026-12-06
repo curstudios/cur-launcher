@@ -216,6 +216,7 @@ launcher.config.json   URL de packs, Discord, color
 packs/packs.json       Lista de packs (la copia que se sube a GitHub)
 packs/images/          Íconos y fondos de los packs (los sube el panel)
 tools/admin/           Panel de administración (npm run admin)
+tools/hud-mod/         Mod de cliente con el panel de evento y avisos (se compila con Gradle)
 tools/packs-tool.js    Herramienta de línea de comandos para mods
 tools/modrinth.js      Búsqueda y resolución de mods (compartido)
 src/main/              Proceso principal: Java, loaders, mods, login, lanzamiento

@@ -194,8 +194,8 @@ img.hero-layer { image-rendering: auto; }
 .hero-shade {
   position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(to top, var(--bg) 0%, rgba(20, 20, 21, 0.72) 22%, rgba(20, 20, 21, 0) 60%),
-    linear-gradient(to right, rgba(20, 20, 21, 0.5) 0%, rgba(20, 20, 21, 0) 55%);
+    linear-gradient(to top, var(--bg) 0%, rgba(20, 20, 21, 0.88) 30%, rgba(20, 20, 21, 0) 70%),
+    linear-gradient(to right, rgba(20, 20, 21, 0.65) 0%, rgba(20, 20, 21, 0) 65%);
 }
 .hero-body { position: relative; width: 100%; padding: 32px 32px 24px; }
 .hero h2 { margin: 8px 0 8px; font-size: 36px; line-height: 42px; }
@@ -205,8 +205,14 @@ img.hero-layer { image-rendering: auto; }
   object-fit: contain; object-position: left bottom;
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
 }
-.desc { margin: 0 0 8px; color: var(--text-2); font-size: 15px; line-height: 22px; max-width: 36rem; }
-.meta { margin: 0; color: var(--text-3); font-family: var(--mono); font-size: 12px; line-height: 16px; }
+.desc {
+  margin: 0 0 8px; color: var(--text); font-size: 15px; line-height: 22px; max-width: 36rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.75);
+}
+.meta {
+  margin: 0; color: var(--text-2); font-family: var(--mono); font-size: 12px; line-height: 16px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 0, 0, 0.75);
+}
 .badges { display: flex; gap: 8px; min-height: 24px; }
 .badges:empty { min-height: 0; }
 .tag {
@@ -250,7 +256,19 @@ img.hero-layer { image-rendering: auto; }
 .changelog-entry li { position: relative; padding-left: 16px; }
 .changelog-entry li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 4px; height: 4px; background: var(--text-3); }
 
-.mods { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px 4px; }
+.mods { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
+.mods > summary { list-style: none; cursor: pointer; padding: 12px 0; margin: 0; user-select: none; }
+.mods > summary::-webkit-details-marker { display: none; }
+.mods[open] > summary { border-bottom: 1px solid var(--line); }
+.mods .count { display: inline-flex; align-items: center; gap: 10px; }
+.chev {
+  width: 7px; height: 7px; margin-top: -3px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); transition: transform var(--menu) var(--ease), margin var(--menu) var(--ease);
+}
+.mods[open] .chev { transform: rotate(-135deg); margin-top: 3px; }
+.mods > summary:hover .count, .mods > summary:focus-visible .count { color: var(--text); }
+.mods[open] .modlist { padding-bottom: 4px; }
 .modlist { list-style: none; margin: 0; padding: 0; }
 .modlist li { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 32px; font-size: 13px; }
 .modlist li + li { border-top: 1px solid var(--line); }
