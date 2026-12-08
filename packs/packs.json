@@ -88,6 +88,14 @@
           "sha1": "40207f77dcce4b19e64d2ad8ec53ecdf53147278"
         },
         {
+          "name": "Armor Hider",
+          "modrinth": "zannaghs-armor-hider",
+          "version": "fab-mc-1.21.0-1-0.15.1",
+          "file": "armor-hider-fabric-0.15.1+mc-1.21.0-1.jar",
+          "url": "https://cdn.modrinth.com/data/GgG2my3y/versions/dDGjqbeN/armor-hider-fabric-0.15.1%2Bmc-1.21.0-1.jar",
+          "sha1": "cd13bc8706ab8a21b325cbba90eed9f8b69e9577"
+        },
+        {
           "name": "Balm",
           "modrinth": "balm",
           "version": "21.0.68+fabric-1.21.1",
@@ -168,12 +176,12 @@
           "sha1": "ff9f7ac868af2e52b0771f2171bb0fc789fc9880"
         },
         {
-          "name": "Dynamic Lights",
-          "modrinth": "dynamic-torches",
-          "version": "5.3+mod",
-          "file": "dynamic-torches-5.3.jar",
-          "url": "https://cdn.modrinth.com/data/AK1n0IqM/versions/cSPhVkWI/dynamic-torches-5.3.jar",
-          "sha1": "fe18071f91537676890007115cba9320ac9c22bb"
+          "name": "Eunomia",
+          "modrinth": "eunomia",
+          "version": "fab-mc-1.21.0-1-0.3.17",
+          "file": "eunomia-fabric-0.3.17+mc-1.21.0-1.jar",
+          "url": "https://cdn.modrinth.com/data/BvzQw4wL/versions/WtrwOI4E/eunomia-fabric-0.3.17%2Bmc-1.21.0-1.jar",
+          "sha1": "67e9360270b2a6834435ea2aee6506d1b8b3eb2a"
         },
         {
           "name": "Explorer's Compass",
@@ -316,6 +324,14 @@
           "file": "kintsugiland-hud-1.0.3.jar",
           "url": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/mods/kintsugiland-hud-1.0.3.jar",
           "sha1": "b925a848d192799fbb63bf9a7a16e940bd7bece2"
+        },
+        {
+          "name": "LambDynamicLights - Dynamic Lights",
+          "modrinth": "lambdynamiclights",
+          "version": "4.8.12+1.21.1",
+          "file": "lambdynamiclights-4.8.12+1.21.1.jar",
+          "url": "https://cdn.modrinth.com/data/yBW8D80W/versions/bOIG2u1l/lambdynamiclights-4.8.12%2B1.21.1.jar",
+          "sha1": "cd1eb6e8f291c73a8ab8c694634348a99b6678f3"
         },
         {
           "name": "Litematica",
