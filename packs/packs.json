@@ -620,6 +620,51 @@
           "modrinth": "makeup-ultra-fast-shaders",
           "version": "9.6b",
           "kind": "shader"
+        },
+        {
+          "path": "shaderpacks/photon_v1.4.zip",
+          "url": "https://cdn.modrinth.com/data/lLqFfGNs/versions/BnGklH5y/photon_v1.4.zip",
+          "sha1": "96c7730f5891a42e39bbf1f0f5a98fa99628a7fe",
+          "name": "Photon Shaders",
+          "modrinth": "photon-shader",
+          "version": "v1.4",
+          "kind": "shader"
+        },
+        {
+          "path": "shaderpacks/Solas Shader V3.9.zip",
+          "url": "https://cdn.modrinth.com/data/EpQFjzrQ/versions/IsqhVpb8/Solas%20Shader%20V3.9.zip",
+          "sha1": "7130b2ef691aa90f117231ba9ab01e7f6fca6fab",
+          "name": "Solas Shader",
+          "modrinth": "solas-shader",
+          "version": "3.9",
+          "kind": "shader"
+        },
+        {
+          "path": "shaderpacks/miniature-shader-2.19.zip",
+          "url": "https://cdn.modrinth.com/data/UaS8ROxa/versions/LWmZ94RG/miniature-shader-2.19.zip",
+          "sha1": "f66501ebcc5197f72ef19065eb0fa851707d7f9f",
+          "name": "Miniature Shader",
+          "modrinth": "miniature-shader",
+          "version": "2.19",
+          "kind": "shader"
+        },
+        {
+          "path": "shaderpacks/Bloop-1.8.0-Alpha-3.zip",
+          "url": "https://cdn.modrinth.com/data/Q6RQF9Oa/versions/WvrEQHFq/Bloop-1.8.0-Alpha-3.zip",
+          "sha1": "2d02d58f3f4259aee5c4ac56c07958a38461ba88",
+          "name": "Bloop Shaders",
+          "modrinth": "bloop-shaders",
+          "version": "1.8.0-Alpha-3",
+          "kind": "shader"
+        },
+        {
+          "path": "shaderpacks/RedHat_v34.3.1.zip",
+          "url": "https://cdn.modrinth.com/data/ZvitaqQh/versions/Ca8OxUZj/RedHat_v34.3.1.zip",
+          "sha1": "357e3062b2930a269332c94ac863e7916d023116",
+          "name": "RedHat Shaders",
+          "modrinth": "redhat-shaders",
+          "version": "34.3.1",
+          "kind": "shader"
         }
       ]
     }
