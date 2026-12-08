@@ -324,9 +324,9 @@
         },
         {
           "name": "KintsugiLand HUD",
-          "file": "kintsugiland-hud-1.1.0.jar",
-          "url": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/mods/kintsugiland-hud-1.1.0.jar",
-          "sha1": "9586df173cdaae8b8dba7adcae2f099765c9d318"
+          "file": "kintsugiland-hud-1.2.0.jar",
+          "url": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/mods/kintsugiland-hud-1.2.0.jar",
+          "sha1": "06ab77f1c0c5cdb9c7908080d29ec8f8eb8bacfb"
         },
         {
           "name": "LambDynamicLights - Dynamic Lights",
