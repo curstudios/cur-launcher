@@ -374,6 +374,14 @@
           "sha1": "7a3b3633f06eba82842fa0adb42c7cf5af7b3c81"
         },
         {
+          "name": "MineVegas Casino",
+          "curseforge": 1732776,
+          "version": "1.1.4",
+          "file": "minevegas-casino-fabric-1.21.1-1.1.4.jar",
+          "url": "https://mediafilez.forgecdn.net/files/10122/590/minevegas-casino-fabric-1.21.1-1.1.4.jar",
+          "sha1": "0b1373adb62dbd40039705a0215bcc8f2f28518b"
+        },
+        {
           "name": "Moonlight Lib",
           "modrinth": "moonlight",
           "version": "1.21.1-3.9.2",
