@@ -23,6 +23,17 @@
       "discordAppId": "1578905645841776730",
       "changelog": [
         {
+          "title": "Expansión del Casino, HideArmor y arreglo de DynamicLights",
+          "date": "2026-12-08",
+          "notes": [
+            "Se expandió el Casino con mas maquinas (adios a algunas).",
+            "Se puede esconder la armadura para que se vean las skins.",
+            "Se arregló el DynamicLights.",
+            "Se modificó la forma en la que aparece el HUD de KintsugiLand.",
+            "Herobrine eliminado."
+          ]
+        },
+        {
           "title": "Agregados mods extras.",
           "date": "2026-12-06",
           "notes": [
@@ -46,14 +57,6 @@
           "file": "skinlayers3d-fabric-1.11.4-mc1.21.1.jar",
           "url": "https://cdn.modrinth.com/data/zV5r3pPn/versions/U5tvqtlF/skinlayers3d-fabric-1.11.4-mc1.21.1.jar",
           "sha1": "59b73891befcbd20a977a903eac8e212287a31f8"
-        },
-        {
-          "name": "777",
-          "modrinth": "777",
-          "version": "2.0.0d+mod",
-          "file": "777-2.0.0d.jar",
-          "url": "https://cdn.modrinth.com/data/4maRBTYh/versions/ATV6Luzc/777-2.0.0d.jar",
-          "sha1": "38f8610661407e11228bafe540a44bf73e5fdcca"
         },
         {
           "name": "AlcoCraft+",
