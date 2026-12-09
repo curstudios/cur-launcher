@@ -23,8 +23,19 @@
       "discordAppId": "1578905645841776730",
       "changelog": [
         {
-          "title": "Expansión del Casino, HideArmor y arreglo de DynamicLights",
+          "title": "Eliminación de la Panaderia y nuevo Café",
           "date": "2026-12-08",
+          "notes": [
+            "Agregado EmoteCraft, nuevos muebles y pantallas.",
+            "Agregado Cubes Without Borders para facilidad a pantalla completa.",
+            "Se añadiran emotes a futuro.",
+            "Agregado Farmer's Delight.",
+            "Herobrine (ahora si) eliminado."
+          ]
+        },
+        {
+          "title": "Expansión del Casino, HideArmor y arreglo de DynamicLights",
+          "date": "2026-12-07",
           "notes": [
             "Se expandió el Casino con mas maquinas (adios a algunas).",
             "Se puede esconder la armadura para que se vean las skins.",
