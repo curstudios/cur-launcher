@@ -206,14 +206,6 @@
           "sha1": "ff9f7ac868af2e52b0771f2171bb0fc789fc9880"
         },
         {
-          "name": "CreativeCore",
-          "modrinth": "creativecore",
-          "version": "2.13.54",
-          "file": "CreativeCore_FABRIC_v2.13.54_mc1.21.1.jar",
-          "url": "https://cdn.modrinth.com/data/OsZiaDHq/versions/Ise84NW9/CreativeCore_FABRIC_v2.13.54_mc1.21.1.jar",
-          "sha1": "9da96bf5f5a1e486f2b41200cc0b820783e77aac"
-        },
-        {
           "name": "Cubes Without Borders",
           "modrinth": "cubes-without-borders",
           "version": "5.0.0+1.21.0.fabric",
@@ -556,6 +548,14 @@
           "sha1": "003c114c85ca88ef3362e018deb6aca0c682d6a1"
         },
         {
+          "name": "Spud's shops",
+          "modrinth": "spuds-shops",
+          "version": "1.9.0",
+          "file": "spuds-shops-1.21.1-1.9.0.jar",
+          "url": "https://cdn.modrinth.com/data/sHFbDnFN/versions/E9OkDfuk/spuds-shops-1.21.1-1.9.0.jar",
+          "sha1": "fc52428ee2055519eb23fde20fa7a75c2ac269a5"
+        },
+        {
           "name": "SuperMartijn642's Config Lib",
           "modrinth": "supermartijn642s-config-lib",
           "version": "1.1.8-fabric-mc1.21",
@@ -605,15 +605,21 @@
         },
         {
           "name": "WaterFrames",
-          "file": "waterframes-FABRIC-mc1.21.1-v2.1.22.jar",
-          "url": "https://cdn.modrinth.com/data/eBzFuVTM/versions/TM8LO9zb/waterframes-FABRIC-mc1.21.1-v2.1.22.jar",
-          "sha1": "d891be7912177a847a3547a76d8afc07fe64aef6"
+          "file": "waterframes-FABRIC-mc1.21.1-v3.0.0-alpha.2.jar",
+          "url": "https://cdn.modrinth.com/data/eBzFuVTM/versions/6bQRPda5/waterframes-FABRIC-mc1.21.1-v3.0.0-alpha.2.jar",
+          "sha1": "96679f570f4be71f17eb6ab0a259e94082999548"
         },
         {
           "name": "WaterMedia",
-          "file": "watermedia-2.1.37.jar",
-          "url": "https://cdn.modrinth.com/data/G922NeHS/versions/fB0LmHnR/watermedia-2.1.37.jar",
-          "sha1": "4a91d20d9a3aa8d66e01f7962d77c974ad538f4f"
+          "file": "watermedia-3.0.4.jar",
+          "url": "https://cdn.modrinth.com/data/G922NeHS/versions/Gx14WSSj/watermedia-3.0.4.jar",
+          "sha1": "0103c0d7e272b733026d44be0a43e4d8f2d8dc27"
+        },
+        {
+          "name": "WaterMedia Binaries",
+          "file": "watermedia_binaries-3.0.4.jar",
+          "url": "https://cdn.modrinth.com/data/4997XcoK/versions/1SMre5UN/watermedia_binaries-3.0.4.jar",
+          "sha1": "351b4a0af4f304da9607ad8fa8a1421dd6047536"
         },
         {
           "name": "Waystones",
