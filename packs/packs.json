@@ -75,6 +75,14 @@
           "sha1": "8c16549184c0aa148c538efbf3f19fbd8bf8401f"
         },
         {
+          "name": "Another Furniture",
+          "modrinth": "another-furniture",
+          "version": "4.0.2",
+          "file": "another_furniture-fabric-4.0.2.jar",
+          "url": "https://cdn.modrinth.com/data/ulloLmqG/versions/8xUs6Teu/another_furniture-fabric-4.0.2.jar",
+          "sha1": "c2f992081bdc4795ed6d87771a3b5f7c71103785"
+        },
+        {
           "name": "AppleSkin",
           "modrinth": "appleskin",
           "version": "3.0.6+mc1.21",
@@ -105,6 +113,14 @@
           "file": "balm-fabric-1.21.1-21.0.68.jar",
           "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/miz9Tmdt/balm-fabric-1.21.1-21.0.68.jar",
           "sha1": "a30164cf0428448970a5c8e816a9a078e49fddd9"
+        },
+        {
+          "name": "Beautify: Refabricated",
+          "modrinth": "beautify-refabricated",
+          "version": "3.7.5-fabric+1.21.1",
+          "file": "beautify-3.7.5-fabric+1.21.1.jar",
+          "url": "https://cdn.modrinth.com/data/DhSSvaxs/versions/jvXuxWAz/beautify-3.7.5-fabric%2B1.21.1.jar",
+          "sha1": "9b29d03bc614042c6b58f3377c4c094a12753d20"
         },
         {
           "name": "Better Tab",
@@ -179,6 +195,30 @@
           "sha1": "ff9f7ac868af2e52b0771f2171bb0fc789fc9880"
         },
         {
+          "name": "CreativeCore",
+          "modrinth": "creativecore",
+          "version": "2.13.54",
+          "file": "CreativeCore_FABRIC_v2.13.54_mc1.21.1.jar",
+          "url": "https://cdn.modrinth.com/data/OsZiaDHq/versions/Ise84NW9/CreativeCore_FABRIC_v2.13.54_mc1.21.1.jar",
+          "sha1": "9da96bf5f5a1e486f2b41200cc0b820783e77aac"
+        },
+        {
+          "name": "Cubes Without Borders",
+          "modrinth": "cubes-without-borders",
+          "version": "5.0.0+1.21.0.fabric",
+          "file": "cwb-5.0.0+1.21.0.fabric.jar",
+          "url": "https://cdn.modrinth.com/data/ETlrkaYF/versions/OXBuueAR/cwb-5.0.0%2B1.21.0.fabric.jar",
+          "sha1": "49892292e09c4cea1ec027415f1ec483daf3dd2e"
+        },
+        {
+          "name": "Emotecraft",
+          "modrinth": "emotecraft",
+          "version": "2.4.12+1.21.1-fabric",
+          "file": "emotecraft-for-MC1.21.1-2.4.12-fabric.jar",
+          "url": "https://cdn.modrinth.com/data/pZ2wrerK/versions/daqt5qcK/emotecraft-for-MC1.21.1-2.4.12-fabric.jar",
+          "sha1": "9be2a237e27f20d2d00f0036a8be53d7d66c5df5"
+        },
+        {
           "name": "Eunomia",
           "modrinth": "eunomia",
           "version": "fab-mc-1.21.0-1-0.3.17",
@@ -209,6 +249,14 @@
           "file": "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
           "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar",
           "sha1": "0f6486d270a42d8004139b593fee2367756a3b2b"
+        },
+        {
+          "name": "Farmer's Delight Refabricated",
+          "modrinth": "farmers-delight-refabricated",
+          "version": "1.21.1-3.3.6",
+          "file": "FarmersDelight-1.21.1-3.3.6+refabricated.jar",
+          "url": "https://cdn.modrinth.com/data/7vxePowz/versions/wbVXT4Ua/FarmersDelight-1.21.1-3.3.6%2Brefabricated.jar",
+          "sha1": "6d75a472d56c7cf0e9abc7e654861076e8eff389"
         },
         {
           "name": "Forge Config API Port",
@@ -324,9 +372,9 @@
         },
         {
           "name": "KintsugiLand HUD",
-          "file": "kintsugiland-hud-1.2.0.jar",
-          "url": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/mods/kintsugiland-hud-1.2.0.jar",
-          "sha1": "06ab77f1c0c5cdb9c7908080d29ec8f8eb8bacfb"
+          "file": "kintsugiland-hud-1.2.1.jar",
+          "url": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/mods/kintsugiland-hud-1.2.1.jar",
+          "sha1": "848d3d30d958a38647eb7a5fa10f881d854af462"
         },
         {
           "name": "LambDynamicLights - Dynamic Lights",
@@ -425,6 +473,14 @@
           "sha1": "6f9a151f0c4c2064da7d23ca4df51cdef0e04f75"
         },
         {
+          "name": "Phonon",
+          "modrinth": "phonon",
+          "version": "0.4.0+mc1.21.1.fabric",
+          "file": "phonon-fabric-1.21.1-0.4.0+mc1.21.1.jar",
+          "url": "https://cdn.modrinth.com/data/eQMs1sDd/versions/j40AhheV/phonon-fabric-1.21.1-0.4.0%2Bmc1.21.1.jar",
+          "sha1": "4633a002d46f02b6460b849d651e54d52c6b9e9b"
+        },
+        {
           "name": "PneumonoCore",
           "modrinth": "pneumono_core",
           "version": "1.3.1+1.21+A",
@@ -489,14 +545,6 @@
           "sha1": "003c114c85ca88ef3362e018deb6aca0c682d6a1"
         },
         {
-          "name": "Sound Physics Remastered",
-          "modrinth": "sound-physics-remastered",
-          "version": "fabric-1.21.1-1.5.2",
-          "file": "sound-physics-remastered-fabric-1.21.1-1.5.2.jar",
-          "url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/BYhL3BDk/sound-physics-remastered-fabric-1.21.1-1.5.2.jar",
-          "sha1": "3b80027d2ed279b26b2d300b9545fe5b1c40ff60"
-        },
-        {
           "name": "SuperMartijn642's Config Lib",
           "modrinth": "supermartijn642s-config-lib",
           "version": "1.1.8-fabric-mc1.21",
@@ -543,6 +591,18 @@
           "file": "wanna_play_chess-1.0+1.21-1.21.1.jar",
           "url": "https://cdn.modrinth.com/data/RBYH4web/versions/aEJDsPOl/wanna_play_chess-1.0%2B1.21-1.21.1.jar",
           "sha1": "15ff4f2c7ce5a3f5352346f1fbbba7104d8ba8c1"
+        },
+        {
+          "name": "WaterFrames",
+          "file": "waterframes-FABRIC-mc1.21.1-v2.1.22.jar",
+          "url": "https://cdn.modrinth.com/data/eBzFuVTM/versions/TM8LO9zb/waterframes-FABRIC-mc1.21.1-v2.1.22.jar",
+          "sha1": "d891be7912177a847a3547a76d8afc07fe64aef6"
+        },
+        {
+          "name": "WaterMedia",
+          "file": "watermedia-2.1.37.jar",
+          "url": "https://cdn.modrinth.com/data/G922NeHS/versions/fB0LmHnR/watermedia-2.1.37.jar",
+          "sha1": "4a91d20d9a3aa8d66e01f7962d77c974ad538f4f"
         },
         {
           "name": "Waystones",
