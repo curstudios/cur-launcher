@@ -198,6 +198,12 @@
           "sha1": "5d82342a2df53fd6df712bfdd583a811572918a4"
         },
         {
+          "name": "CraftDistrict",
+          "file": "craftdistrict-fabric-2.0-1.21.1.jar",
+          "url": "https://mediafilez.forgecdn.net/files/9957/759/craftdistrict-fabric-2.0-1.21.1.jar",
+          "sha1": "02d46752e0812c77feef3a0596758937f9910164"
+        },
+        {
           "name": "Craftify",
           "modrinth": "craftify",
           "version": "1.16.0",
@@ -340,6 +346,14 @@
           "file": "Jade-1.21.1-Fabric-15.10.6.jar",
           "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/adpNvTZS/Jade-1.21.1-Fabric-15.10.6.jar",
           "sha1": "bed67c605cbc991f474b270581cfa04ed48228df"
+        },
+        {
+          "name": "JamLib",
+          "modrinth": "jamlib",
+          "version": "1.3.6+1.21.1",
+          "file": "jamlib-fabric-1.3.6+1.21.1.jar",
+          "url": "https://cdn.modrinth.com/data/IYY9Siz8/versions/wWGzYPkM/jamlib-fabric-1.3.6%2B1.21.1.jar",
+          "sha1": "06812c82db4a195853fd29cc03c78bd690bac6ea"
         },
         {
           "name": "Jesus Roulette",
@@ -514,6 +528,14 @@
           "file": "resourcefullib-fabric-1.21-3.0.12.jar",
           "url": "https://cdn.modrinth.com/data/G1hIVOrD/versions/Hf91FuVF/resourcefullib-fabric-1.21-3.0.12.jar",
           "sha1": "cb67e1302b5116953f45556cc61dbcf40d986ecd"
+        },
+        {
+          "name": "RightClickHarvest",
+          "modrinth": "rightclickharvest",
+          "version": "4.7.2+1.21.1",
+          "file": "rightclickharvest-fabric-4.7.2-1.21.1.jar",
+          "url": "https://cdn.modrinth.com/data/Cnejf5xM/versions/JqeQCUUW/rightclickharvest-fabric-4.7.2-1.21.1.jar",
+          "sha1": "21d4790368622defe89384f41a96a7e88d522070"
         },
         {
           "name": "Simple Voice Chat",
