@@ -23,6 +23,15 @@
       "discordAppId": "1578905645841776730",
       "changelog": [
         {
+          "title": "Mejora a decoraciones del D1 y musica ambiental",
+          "date": "2026-12-10",
+          "notes": [
+            "Agregados Emotes para el EmoteCraft",
+            "Musica ambiental agregada en algunas construcciones del spawn",
+            "Herobrine eliminado definitivamente"
+          ]
+        },
+        {
           "title": "Eliminación de la Panaderia y nuevo Café",
           "date": "2026-12-08",
           "notes": [
@@ -568,14 +577,6 @@
           "file": "sodium-fabric-0.8.13+mc1.21.1.jar",
           "url": "https://cdn.modrinth.com/data/AANobbMI/versions/SMxNOGZ6/sodium-fabric-0.8.13%2Bmc1.21.1.jar",
           "sha1": "003c114c85ca88ef3362e018deb6aca0c682d6a1"
-        },
-        {
-          "name": "Spud's shops",
-          "modrinth": "spuds-shops",
-          "version": "1.9.0",
-          "file": "spuds-shops-1.21.1-1.9.0.jar",
-          "url": "https://cdn.modrinth.com/data/sHFbDnFN/versions/E9OkDfuk/spuds-shops-1.21.1-1.9.0.jar",
-          "sha1": "fc52428ee2055519eb23fde20fa7a75c2ac269a5"
         },
         {
           "name": "SuperMartijn642's Config Lib",
