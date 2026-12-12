@@ -23,6 +23,16 @@
       "discordAppId": "1578905645841776730",
       "changelog": [
         {
+          "title": "Ficha KL, cajero automático y subastas",
+          "date": "2026-12-11",
+          "notes": [
+            "Nueva moneda: la Ficha KL. Se deposita en el nuevo Cajero KL y el saldo aparece abajo a la derecha de la pantalla.",
+            "El cajero tiene pantalla propia: depositas o retiras la cantidad que escribas y cambias materiales por fichas.",
+            "Subastas por chat: los administradores las inician y todos pujan con /s <cantidad>.",
+            "El cartel, los avisos y el contador del HUD de KintsugiLand ahora tienen el estilo gris de los menús de Minecraft."
+          ]
+        },
+        {
           "title": "Mejora a decoraciones del D1 y musica ambiental",
           "date": "2026-12-10",
           "notes": [
@@ -421,10 +431,16 @@
           "sha1": "6cf136eea952d65d01d562d619a438bd82b8588b"
         },
         {
+          "name": "KintsugiLand Economía",
+          "file": "kintsugiland-economia-2.0.0.jar",
+          "url": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/mods/kintsugiland-economia-2.0.0.jar",
+          "sha1": "81adc9536b74b4559ceb15e41f8581d8415bdd3b"
+        },
+        {
           "name": "KintsugiLand HUD",
-          "file": "kintsugiland-hud-1.2.1.jar",
-          "url": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/mods/kintsugiland-hud-1.2.1.jar",
-          "sha1": "848d3d30d958a38647eb7a5fa10f881d854af462"
+          "file": "kintsugiland-hud-1.2.3.jar",
+          "url": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/mods/kintsugiland-hud-1.2.3.jar",
+          "sha1": "dcc45a9e568805c8c0fc4ed0fe8ad5327449abd8"
         },
         {
           "name": "LambDynamicLights - Dynamic Lights",
