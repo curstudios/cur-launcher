@@ -237,6 +237,14 @@
           "sha1": "9be2a237e27f20d2d00f0036a8be53d7d66c5df5"
         },
         {
+          "name": "Entity Culling",
+          "modrinth": "entityculling",
+          "version": "1.12.3",
+          "file": "entityculling-fabric-1.12.3-mc1.21.1.jar",
+          "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/THpz6wLh/entityculling-fabric-1.12.3-mc1.21.1.jar",
+          "sha1": "f4e1efe2c9423c83b9caa61b19f82634a8d18528"
+        },
+        {
           "name": "Eunomia",
           "modrinth": "eunomia",
           "version": "fab-mc-1.21.0-1-0.3.17",
@@ -275,6 +283,14 @@
           "file": "FarmersDelight-1.21.1-3.3.6+refabricated.jar",
           "url": "https://cdn.modrinth.com/data/7vxePowz/versions/wbVXT4Ua/FarmersDelight-1.21.1-3.3.6%2Brefabricated.jar",
           "sha1": "6d75a472d56c7cf0e9abc7e654861076e8eff389"
+        },
+        {
+          "name": "FerriteCore",
+          "modrinth": "ferrite-core",
+          "version": "7.0.3-fabric",
+          "file": "ferritecore-7.0.3-fabric.jar",
+          "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/sOzRw3CG/ferritecore-7.0.3-fabric.jar",
+          "sha1": "a8a6a34fcda177da2828cedef44e0e538cf78aad"
         },
         {
           "name": "Forge Config API Port",
@@ -323,6 +339,14 @@
           "file": "HangGlider-v21.1.0-1.21.1-Fabric.jar",
           "url": "https://cdn.modrinth.com/data/uHWrqYcS/versions/Th1NMMIZ/HangGlider-v21.1.0-1.21.1-Fabric.jar",
           "sha1": "3e346629a883a0a4b238d62331a7bed2afc7d9d3"
+        },
+        {
+          "name": "ImmediatelyFast",
+          "modrinth": "immediatelyfast",
+          "version": "1.6.15+1.21.1-fabric",
+          "file": "ImmediatelyFast-Fabric-1.6.15+1.21.1.jar",
+          "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/aLnBqxFW/ImmediatelyFast-Fabric-1.6.15%2B1.21.1.jar",
+          "sha1": "5067bdff1d5cc6d2dd89986f98bd8bd7ae62fb98"
         },
         {
           "name": "Immersive Melodies",
@@ -419,6 +443,14 @@
           "sha1": "efce2dd7118b1e61c8aa461bd8cc9902907dd863"
         },
         {
+          "name": "Lithium",
+          "modrinth": "lithium",
+          "version": "mc1.21.1-0.15.4-fabric",
+          "file": "lithium-fabric-0.15.4+mc1.21.1.jar",
+          "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/N08Z8wog/lithium-fabric-0.15.4%2Bmc1.21.1.jar",
+          "sha1": "7d82a004403b7780d4443d8e40361a55cfd0ae63"
+        },
+        {
           "name": "Lootr",
           "modrinth": "lootr",
           "version": "1.21.1-1.11.38.127",
@@ -473,6 +505,14 @@
           "file": "minevegas-casino-fabric-1.21.1-1.1.4.jar",
           "url": "https://mediafilez.forgecdn.net/files/10122/590/minevegas-casino-fabric-1.21.1-1.1.4.jar",
           "sha1": "0b1373adb62dbd40039705a0215bcc8f2f28518b"
+        },
+        {
+          "name": "ModernFix",
+          "modrinth": "modernfix",
+          "version": "5.25.1+mc1.21.1",
+          "file": "modernfix-fabric-5.25.1+mc1.21.1.jar",
+          "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/NnNX8LBn/modernfix-fabric-5.25.1%2Bmc1.21.1.jar",
+          "sha1": "4ab39e9c736e7204146792c545ec5b29fc0a3872"
         },
         {
           "name": "Moonlight Lib",
