@@ -15,13 +15,21 @@
         "address": "kintsugilandrebirth.glhf.team"
       },
       "memory": {
-        "recommended": 6144
+        "recommended": 4096
       },
       "icon": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/images/kintsugiland_rebirth-icon-ce091c0a.jpg",
       "logo": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/images/kintsugiland_rebirth-logo-d8a06cee.png",
       "background": "https://raw.githubusercontent.com/curstudios/cur-launcher/main/packs/images/kintsugiland_rebirth-background-7ef7f8aa.png",
       "discordAppId": "1578905645841776730",
       "changelog": [
+        {
+          "title": "Cambios al HUD de KintsugiLand e Introduccion de Fichas!",
+          "date": "2026-12-12",
+          "notes": [
+            "Se agregó un cajero al spawn para las nuevas fichas del server.",
+            "Se cambió el HUD para que tenga un estilo mas de Minecraft (Queda sujeto a cambios)"
+          ]
+        },
         {
           "title": "Ficha KL, cajero automático y subastas",
           "date": "2026-12-11",
