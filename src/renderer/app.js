@@ -436,7 +436,7 @@ function renderRam() {
 
 $('btn-settings').addEventListener('click', () => {
   const s = state.settings;
-  const maxMb = Math.max(2048, Math.min(16384, Math.floor((state.info.totalMemMb - 2048) / 512) * 512));
+  const maxMb = Math.max(2048, Math.min(16384, Math.floor((state.info.totalMemMb * 0.6) / 512) * 512));
   $('ram').max = maxMb;
   $('ram').value = s.memoryMb || Math.min(4096, maxMb);
   $('ram-auto').checked = !s.memoryMb;

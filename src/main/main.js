@@ -249,7 +249,11 @@ ipcMain.handle('game:launch', async (_e, packId) => {
 
   running = packId;
   const settings = await readSettings();
-  const memoryMb = settings.memoryMb || pack.memory?.recommended || 4096;
+  // Con poca RAM en el equipo, 6 GB para el juego dejan a Windows sin memoria y todo se congela ("Timed out").
+  // Se limita a ~60 % de la RAM total, también si el jugador eligió un valor más alto a mano.
+  const totalMb = Math.floor(require('os').totalmem() / 1024 / 1024);
+  const capMb = Math.max(2048, Math.floor((totalMb * 0.6) / 512) * 512);
+  const memoryMb = Math.min(settings.memoryMb || pack.memory?.recommended || 4096, capMb);
   send('game:state', { state: 'preparing', packId });
   showLauncherPresence({ preparing: pack });
 
